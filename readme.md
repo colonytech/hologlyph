@@ -1,3 +1,9 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/mark-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/mark.svg">
+  <img alt="hologlyph" src="assets/mark.svg" width="112">
+</picture>
+
 # hologlyph
 
 higher-dimensional stiefel-grassmannian optical alphabets and single-plate ultra-qr codecs on `softerspace`, spanning 4d spin(4), 8d octonion spin(8), 16d monochrome, and 16d or 32d givens chromatic rgb alphabets inside a constant `237,600`-byte `pbit` slab.
