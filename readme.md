@@ -6,11 +6,11 @@
 
 # hologlyph
 
-higher-dimensional stiefel-grassmannian optical alphabets and single-plate ultra-qr codecs on `softerspace`, spanning 4d spin(4), 8d octonion spin(8), 16d monochrome, and 16d or 32d givens chromatic rgb alphabets inside a constant `237,600`-byte `pbit` slab.
+encode a payload on one 512 × 512 optical plate, then decode the same bytes. the four ultra-qr modes use monochrome or rgb alphabets and carry from 240 to 768 bytes per plate.
 
 ## architecture
 
-`hologlyph` packs `240` to `768` bytes onto one `512x512` optical plate with reed-solomon erasure healing, coons-patch curved-surface spline unwarping, and fail-closed `grp1` authentication. all three webassembly modules compile freestanding with zero external imports and match native `-o0` and `-o3` execution bit for bit.
+`hologlyph` uses stiefel-grassmannian optical alphabets on `softerspace` in a 237,600-byte pbit slab. the codec family also includes 4d spin(4). the codecs use reed-solomon erasure healing, coons-patch curved-surface spline unwarping and fail-closed `grp1` authentication. all three webassembly modules compile freestanding with zero external imports and match native `-o0` and `-o3` execution bit for bit.
 
 | mode | geometry | payload per plate | wasm verification |
 | --- | --- | ---: | --- |
@@ -23,11 +23,13 @@ higher-dimensional stiefel-grassmannian optical alphabets and single-plate ultra
 
 ```sh
 git clone https://git.colony.technology/hologlyph.git
-cd hologlyph
-node swarmchamber/test_ultraqr_wasm_parity.mjs
-node swarmchamber/test_superqr_wasm_parity.mjs
-node swarmchamber/test_wasm_parity.mjs
+cd hologlyph/swarmchamber
+node test_ultraqr_wasm_parity.mjs
+node test_superqr_wasm_parity.mjs
+node test_wasm_parity.mjs
 ```
+
+the ultra-qr check reports a result for each of the four payload modes. the rgb examples compare every decoded byte with its input.
 
 ## offline interactive studios
 
