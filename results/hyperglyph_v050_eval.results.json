@@ -1,0 +1,173 @@
+{
+  "version": "hologlyph-v0.5.0",
+  "elapsed_sec": 39.34,
+  "champion_4d_w32_bytes": 32,
+  "champion_4d_w32": [
+    [
+      -38,
+      -8,
+      50,
+      27
+    ],
+    [
+      4,
+      -26,
+      -45,
+      21
+    ],
+    [
+      0,
+      -49,
+      33,
+      -19
+    ],
+    [
+      54,
+      -2,
+      25,
+      49
+    ],
+    [
+      -62,
+      5,
+      -2,
+      -5
+    ],
+    [
+      6,
+      -14,
+      14,
+      14
+    ],
+    [
+      -13,
+      24,
+      -4,
+      22
+    ],
+    [
+      30,
+      21,
+      13,
+      31
+    ]
+  ],
+  "chiral_twist_q15": [
+    29050,
+    7490,
+    12653,
+    3262
+  ],
+  "spin4_q15_orthonormality": {
+    "max_u_norm_err": 0.001569,
+    "max_v_norm_err": 0.001572,
+    "max_uv_dot_err": 5e-05
+  },
+  "tier2_n5_polish": {
+    "gpu_candidates_screened": 16384,
+    "accepted_moves": 132,
+    "rejected_rewinds": 5946,
+    "n5_rewind_max_err": 0.0
+  },
+  "tower_metrics_exact_allpairs": {
+    "holoabjad_22": {
+      "min_chamfer": 0.1964
+    },
+    "hologlyph_64": {
+      "min_chamfer_4d": 0.1911,
+      "min_chamfer_3d_s2_baseline": 0.141,
+      "gain_over_3d_pct": 35.51,
+      "nc_flatw_3d_min_chamfer": 0.1123,
+      "blur_sigma_2_5": {
+        "accuracy_pct": 100.0,
+        "correct": 64,
+        "total": 64,
+        "zncc_margin_min": 0.1065,
+        "zncc_margin_p05": 0.1368,
+        "zncc_margin_med": 0.2033
+      }
+    },
+    "hyperglyph_256": {
+      "min_chamfer_4d": 0.1601,
+      "min_chamfer_3d_s2_baseline": 0.0741,
+      "gain_over_3d_pct": 116.08,
+      "nc_flatw_3d_min_chamfer": 0.1074,
+      "blur_sigma_2_5": {
+        "accuracy_pct": 100.0,
+        "correct": 256,
+        "total": 256,
+        "zncc_margin_min": 0.0534,
+        "zncc_margin_p05": 0.0847,
+        "zncc_margin_med": 0.1444
+      }
+    },
+    "hyperglyph_1024": {
+      "min_chamfer_4d_full": 0.1269,
+      "min_chamfer_4d_halfbank": 0.1411,
+      "min_chamfer_3d_s2_halfbank_baseline": 0.0489,
+      "gain_over_3d_halfbank_pct": 188.51,
+      "nc_flatw_3d_halfbank_min_chamfer": 0.0601,
+      "blur_sigma_2_5_full1024": {
+        "accuracy_pct": 100.0,
+        "correct": 1024,
+        "total": 1024,
+        "zncc_margin_min": 0.015,
+        "zncc_margin_p05": 0.0562,
+        "zncc_margin_med": 0.1045
+      },
+      "blur_sigma_2_5_halfbank512": {
+        "accuracy_pct": 100.0,
+        "correct": 512,
+        "total": 512,
+        "zncc_margin_min": 0.0291,
+        "zncc_margin_p05": 0.0594,
+        "zncc_margin_med": 0.1167
+      },
+      "baseline_3d_s2_blur_s25_acc_pct": 46.68
+    },
+    "antipodal_64_min_chamfer": 0.1869
+  },
+  "test1a_zero_crop": {
+    "crop_bits": 0,
+    "n_null_alphabets": 30,
+    "holo22_full22_err": 0.0,
+    "holo22_blind8_err": 0.0,
+    "nc1_full22_mean": 0.176662,
+    "nc1_full22_std": 0.005021,
+    "nc1_blind8_mean": 0.177504,
+    "nc1_blind8_std": 0.009253,
+    "z_full22_sigma": 35.18,
+    "z_blind8_sigma": 19.18
+  },
+  "entropy_collapse_attribution": {
+    "virtual_space_M_str": "10^72 ((10^18)^4)",
+    "log2_M": 239.178823,
+    "real_silicon_evals_E": 238748671,
+    "log2_E": 27.830917,
+    "dH_sym_bits": 18.0,
+    "dH_decomp_bits": 96.0,
+    "dH_prune_bits": 42.0,
+    "dH_warp_bits": 28.0,
+    "dH_zoom_bits": 16.0,
+    "dH_surr_bits": 11.347905,
+    "conservation_residual_bits": 0.0,
+    "obstruction_thm1_csprng_dH_struct": 0.0
+  },
+  "gates": {
+    "m64_minch_ge_019": true,
+    "m64_beats_3d_ge_35pct": true,
+    "m64_blur_s25_100pct": true,
+    "m256_minch_ge_016": true,
+    "m256_beats_3d_ge_115pct": true,
+    "m256_blur_s25_100pct": true,
+    "m1024_hb_minch_ge_014": true,
+    "m1024_hb_beats_3d_ge_185pct": true,
+    "m1024_blur_s25_ge_995pct": true,
+    "nc_flatw_strictly_below_4d_all_scales": true,
+    "test1a_blind8_ge_17sigma": true,
+    "test1a_full22_ge_30sigma": true,
+    "n5_rewind_zero": true,
+    "entropy_conservation_exact": true
+  },
+  "all_gates_pass": true
+}

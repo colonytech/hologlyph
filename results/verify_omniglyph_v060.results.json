@@ -1,0 +1,43 @@
+{
+  "campaign": "hologlyph_v060_wave_d_omniglyph_nd",
+  "verdict": "DAAT_CERTIFIED",
+  "passed_count": 7,
+  "total_checks": 7,
+  "checks": [
+    {
+      "name": "phase0_3d_to_32d_scaling_and_controls",
+      "passed": true,
+      "detail": "oct_err=0, sed_zd=0, rank_wall=8, 8D@4096=100.00%, 16D_RGB@65536=100.00%, 32D_RGB@16M=100.00%"
+    },
+    {
+      "name": "swarmchamber_10e144_sm86_conservation_and_5target_parity",
+      "passed": true,
+      "detail": "parity5=0x2731eb029caa6f20, evals=282,724,456 (68.4 Mevals/s), fma_cpu=0, fma_gpu=0, ldgsts=0, hot_disk=0B, h2d=0B, byz=60000/60000"
+    },
+    {
+      "name": "ultraqr_5target_c11_wasm_parity_and_zero_fma",
+      "passed": true,
+      "detail": "parity5=0xf921d1c7ce40cb25, wasm_bytes=192551, imports=0, fma=0, pbit=237600B, tamper=128/128"
+    },
+    {
+      "name": "breaker_stress_100flat_25curved_qr_h2h_and_csprng",
+      "passed": true,
+      "detail": "flat=100/100, curved=25/25 (coons=25/25), collinear_rej=10/10, uqr_4modes_ok=True, csprng_ratio=1.0107"
+    },
+    {
+      "name": "offline_visualizers_and_inline_wasm",
+      "passed": true,
+      "detail": "rc=0, inline_parity=0xf921d1c7ce40cb25, ext_urls=0, sync_wasm=false"
+    },
+    {
+      "name": "lean4_37_1_omniglyph_nd_proof_spine",
+      "passed": true,
+      "detail": "rc=0, theorems_checked=8, sorry=False, native_decide=False, bad_axioms=False"
+    },
+    {
+      "name": "softspace_antipattern_and_hygiene_audit",
+      "passed": true,
+      "detail": "0 violations"
+    }
+  ]
+}

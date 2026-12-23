@@ -1,0 +1,43 @@
+{
+  "schema": "colony.architecture_lock.v1",
+  "repo": "colonytech/hologlyph",
+  "enforce_lowercase": true,
+  "enforce_cavity_confinement": true,
+  "enforce_affirmative_language": true,
+  "lean_spec": {
+    "require_lean_first": true,
+    "toolchain": "leanprover/lean4:v4.35.0",
+    "root": "proofs/lean",
+    "required_files": [
+      "policy.lean",
+      "algebra.lean",
+      "reverse_uno.lean",
+      "jolt_spec.lean",
+      "cavity_core.lean",
+      "hologlyph_cavity_lock.lean"
+    ],
+    "required_theorems": [
+      "hologlyph_constant_pbit_slab",
+      "hologlyph_plate_dimensions",
+      "hologlyph_capacity_tower",
+      "hologlyph_hurwitz_dimensions"
+    ],
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "min_zero_import_wasm": 3,
+  "mandatory_native_symbols": [
+    "uqr_init",
+    "uqr_encode_plate",
+    "uqr_decode_plate",
+    "uqr_selfcheck",
+    "uqr_port"
+  ],
+  "forbidden_patterns": [
+    "\\bforce(?:Js)?Fallback\\b",
+    "\\bnew\\s+(?:CompressionStream|DecompressionStream)\\s*\\("
+  ]
+}

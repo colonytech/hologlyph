@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>HyperGlyph-256 &amp; 4D Grassmannian S²₊ × S²₋ Interactive Atlas — v0.5.0</title>
+<style>
+  :root {
+    --bg: #070b14; --panel: #0f172a; --card: #131f38; --border: #1e3259;
+    --text: #e2e8f0; --muted: #94a3b8; --cyan: #38bdf8; --gold: #fbbf24;
+    --violet: #a78bfa; --green: #34d399; --rose: #fb7185;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); }
+  header { padding: 20px 28px; border-bottom: 1px solid var(--border); background: linear-gradient(135deg, #0b1326, #111c36); }
+  h1 { margin: 0 0 6px; font-size: 1.55rem; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); font-size: 0.92rem; }
+  .wrap { max-width: 1420px; margin: 0 auto; padding: 22px 24px 48px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 22px; }
+  .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  .kpi .lbl { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .kpi .val { font-size: 1.45rem; font-weight: 700; margin-top: 4px; color: var(--cyan); }
+  .kpi .note { font-size: 0.78rem; color: var(--green); margin-top: 2px; }
+  .split { display: grid; grid-template-columns: 440px 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 1080px) { .split { grid-template-columns: 1fr; } }
+  .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+  .panel h2 { margin: 0 0 10px; font-size: 1.08rem; }
+  .spheres { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+  canvas.sphere { width: 100%; aspect-ratio: 1; background: #060a12; border: 1px solid var(--border); border-radius: 10px; cursor: pointer; }
+  canvas.preview { width: 100%; max-width: 300px; aspect-ratio: 1; display: block; margin: 0 auto 12px; background: #ffffff; border-radius: 12px; border: 2px solid var(--cyan); }
+  .meta { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.80rem; background: #091020; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); line-height: 1.55; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+  button, select { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 7px 12px; font-size: 0.84rem; cursor: pointer; }
+  button.active { border-color: var(--cyan); background: #12294a; color: #fff; }
+  .grid256 { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 5px; }
+  .cell { background: #ffffff; border-radius: 6px; padding: 3px; cursor: pointer; border: 2px solid transparent; position: relative; transition: transform 0.1s; }
+  .cell:hover { transform: scale(1.18); z-index: 5; border-color: var(--cyan); }
+  .cell.sel { border-color: var(--rose); box-shadow: 0 0 0 2px rgba(251,113,133,0.4); }
+  .cell.in64 { border-color: rgba(56,189,248,0.65); }
+  .cell.in22 { border-color: var(--gold); }
+  .cell canvas { width: 100%; height: auto; display: block; }
+  .cell .idx { position: absolute; bottom: 1px; right: 3px; font-size: 8px; font-weight: 700; color: #475569; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.82rem; color: var(--muted); margin-bottom: 10px; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: middle; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 10px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; }
+  .good { color: var(--green); font-weight: 700; }
+  .warn { color: var(--rose); }
+</style>
+</head>
+<body>
+<header>
+  <h1>HyperGlyph-256 &amp; 4D Oriented Grassmannian Gr̃(2,4) ≅ S²₊ × S²₋ Atlas (v0.5.0)</h1>
+  <div class="sub">Universal Prefix-Nested Tower: HoloAbjad-22 ⊂ HoloGlyph-64 ⊂ HyperGlyph-256 (1 Byte/Glyph) ⊂ HyperGlyph-1024 — ONE 32 B 4D Master Curve, 100% Offline Standalone</div>
+</header>
+<div class="wrap">
+  <div class="kpis">
+    <div class="kpi"><div class="lbl">M = 64 (HoloGlyph-64)</div><div class="val">0.1911</div><div class="note">+35.5% vs 3D S² (0.1410) | Blur 100%</div></div>
+    <div class="kpi"><div class="lbl">M = 256 (1 Byte / Glyph)</div><div class="val">0.1601</div><div class="note">+116.1% vs 3D S² (0.0741) | Blur 100%</div></div>
+    <div class="kpi"><div class="lbl">M = 1,024 Half-Bank (10-bit)</div><div class="val">0.1411</div><div class="note">+188.5% vs 3D S² | Blur 100.0% vs 3D 46.7%</div></div>
+    <div class="kpi"><div class="lbl">Impartial Test 1A (0 Crop)</div><div class="val">+19.18σ / +35.18σ</div><div class="note">Blind-8 / Full-22 vs 30 NC1 Nulls</div></div>
+    <div class="kpi"><div class="lbl">NC_FlatW_3D (w ≡ 0) Control</div><div class="val">0.0601</div><div class="note">Strict Collapse Without 4th Dimension</div></div>
+  </div>
+
+  <div class="split">
+    <div class="panel">
+      <h2>Interactive Dual-Sphere Spin(4) Browser</h2>
+      <div class="spheres">
+        <div>
+          <div style="font-size:0.78rem;color:var(--cyan);margin-bottom:4px;">Left Factor q_L ∈ S²₊ (Row 0..15)</div>
+          <canvas id="spL" class="sphere" width="190" height="190"></canvas>
+        </div>
+        <div>
+          <div style="font-size:0.78rem;color:var(--violet);margin-bottom:4px;">Right Factor q_R ∈ S²₋ (Col 0..15)</div>
+          <canvas id="spR" class="sphere" width="190" height="190"></canvas>
+        </div>
+      </div>
+      <canvas id="preview" class="preview" width="280" height="280"></canvas>
+      <div class="meta" id="symMeta"></div>
+
+      <h2 style="margin-top:18px;">3D S² vs. 4D Gr̃(2,4) Certified Comparator</h2>
+      <table>
+        <thead><tr><th>Alphabet</th><th>3D S²</th><th>4D Gr̃(2,4)</th><th>Gain</th><th>σ=2.5 Blur</th></tr></thead>
+        <tbody>
+          <tr><td>M = 64</td><td>0.1410</td><td class="good">0.1911</td><td class="good">+35.5%</td><td class="good">100.0%</td></tr>
+          <tr><td>M = 256</td><td>0.0741</td><td class="good">0.1601</td><td class="good">+116.1%</td><td class="good">100.0%</td></tr>
+          <tr><td>M = 1,024 HB</td><td>0.0489</td><td class="good">0.1411</td><td class="good">+188.5%</td><td class="good">100.0% <span class="warn">(3D 46.7%)</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <h2 style="margin:0;">HyperGlyph-256 Complete 16×16 Visual Collection (1 Byte / Glyph)</h2>
+        <div class="controls" style="margin:0;">
+          <button id="fAll" class="active">All 256</button>
+          <button id="f64">Highlight HoloGlyph-64</button>
+          <button id="f22">Highlight HoloAbjad-22</button>
+          <button id="btnAnim">Auto-Orbit 4D</button>
+        </div>
+      </div>
+      <div class="legend" style="margin-top:8px;">
+        <span><span class="dot" style="background:var(--gold)"></span>HoloAbjad-22 (22-sym subset)</span>
+        <span><span class="dot" style="background:var(--cyan)"></span>HoloGlyph-64 ([0..7]×[0..7])</span>
+        <span><span class="dot" style="background:#cbd5e1"></span>HyperGlyph-256 ([0..15]×[0..15], Checkerboard OCP Banks 0..7)</span>
+      </div>
+      <div id="grid256" class="grid256"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const W32 = [[-38, -8, 50, 27], [4, -26, -45, 21], [0, -49, 33, -19], [54, -2, 25, 49], [-62, 5, -2, -5], [6, -14, 14, 14], [-13, 24, -4, 22], [30, 21, 13, 31]];
+const Q16 = [[24187, 0, 21787, -3738], [22234, 0, -23693, 4237], [22009, 0, -4497, 23854], [24151, 0, 4241, -21735], [10063, 0, -20450, -23541], [31597, 0, -6769, -5429], [31215, 0, 6362, 7668], [8599, 0, 25288, 18980], [19526, 0, 22934, 12902], [12217, 0, -16868, 25296], [28337, 0, -11471, 11794], [20724, 0, -12117, -22302], [25413, 0, 9867, 18180], [16424, 0, 19885, -20212], [26315, 0, -17056, -9502], [30356, 0, 6885, -10238]];
+const QTW = [29050, 7490, 12653, 3262];
+
+function qmulQ15(a, b) {
+  return [
+    Math.trunc((a[0]*b[0] - a[1]*b[1] - a[2]*b[2] - a[3]*b[3]) / 32768),
+    Math.trunc((a[0]*b[1] + a[1]*b[0] + a[2]*b[3] - a[3]*b[2]) / 32768),
+    Math.trunc((a[0]*b[2] - a[1]*b[3] + a[2]*b[0] + a[3]*b[1]) / 32768),
+    Math.trunc((a[0]*b[3] + a[1]*b[2] - a[2]*b[1] + a[3]*b[0]) / 32768)
+  ];
+}
+
+function quatToS2(q) {
+  const w = q[0]/32768, x = q[1]/32768, y = q[2]/32768, z = q[3]/32768;
+  return [w*w + x*x - y*y - z*z, 2*(x*y - w*z), 2*(x*z + w*y)];
+}
+
+// Precompute 128-pt 4D champion curve
+const N_PTS = 128;
+const C4D = [];
+{
+  let mx=0,my=0,mz=0,mw=0;
+  for (let i = 0; i < N_PTS; i++) {
+    const t = 2*Math.PI*i/N_PTS;
+    const b = [Math.cos(t), Math.sin(t), Math.cos(2*t), Math.sin(2*t), Math.cos(3*t), Math.sin(3*t), Math.cos(4*t), Math.sin(4*t)];
+    const p = [0,0,0,0];
+    for (let k=0;k<8;k++) for (let a=0;a<4;a++) p[a] += b[k]*W32[k][a];
+    C4D.push(p); mx+=p[0]; my+=p[1]; mz+=p[2]; mw+=p[3];
+  }
+  mx/=N_PTS; my/=N_PTS; mz/=N_PTS; mw/=N_PTS;
+  let s2=0;
+  for (let i=0;i<N_PTS;i++) {
+    C4D[i][0]-=mx; C4D[i][1]-=my; C4D[i][2]-=mz; C4D[i][3]-=mw;
+    s2 += C4D[i][0]**2 + C4D[i][1]**2 + C4D[i][2]**2 + C4D[i][3]**2;
+  }
+  const rms = Math.sqrt(s2/N_PTS) || 1;
+  for (let i=0;i<N_PTS;i++) for (let a=0;a<4;a++) C4D[i][a] /= rms;
+}
+
+function spin4Frame(il, ir) {
+  const ql = Q16[il];
+  const qr = qmulQ15(Q16[ir], QTW);
+  const qlc = [ql[0], -ql[1], -ql[2], -ql[3]];
+  const iqr = [-qr[1], qr[0], -qr[3], qr[2]];
+  const u = qmulQ15(qlc, qr).map(v => v/32768);
+  const v = qmulQ15(qlc, iqr).map(v => v/32768);
+  return [u, v];
+}
+
+function projectGlyph(il, ir) {
+  const [u, v] = spin4Frame(il, ir);
+  const pts = [];
+  let mx=0, my=0, maxA=1e-6;
+  for (let i=0;i<N_PTS;i++) {
+    const p = C4D[i];
+    const x = u[0]*p[0]+u[1]*p[1]+u[2]*p[2]+u[3]*p[3];
+    const y = v[0]*p[0]+v[1]*p[1]+v[2]*p[2]+v[3]*p[3];
+    pts.push([x, y]); mx+=x; my+=y;
+  }
+  mx/=N_PTS; my/=N_PTS;
+  for (let i=0;i<N_PTS;i++) {
+    pts[i][0]-=mx; pts[i][1]-=my;
+    maxA = Math.max(maxA, Math.abs(pts[i][0]), Math.abs(pts[i][1]));
+  }
+  return pts.map(([x,y]) => [x/maxA, y/maxA]);
+}
+
+function drawGlyph(ctx, pts, size, strokeW, color) {
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, size, size);
+  const pad = size * 0.13;
+  const r = (size - 2*pad) * 0.5;
+  const c = size * 0.5;
+  ctx.strokeStyle = color || "#0b1326";
+  ctx.lineWidth = strokeW;
+  ctx.lineJoin = "round";
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  for (let i=0;i<=pts.length;i++) {
+    const [x, y] = pts[i % pts.length];
+    const px = c + x*r, py = c + y*r;
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+}
+
+const S2L = Q16.map(quatToS2);
+const S2R = Q16.map(q => quatToS2(qmulQ15(q, QTW)));
+const in22Set = new Set();
+for (let k=0;k<22;k++) {
+  const g64 = (k * 3) % 64;
+  const il = Math.floor(g64 / 8), ir = g64 % 8;
+  in22Set.add(il * 16 + ir);
+}
+
+let selL = 0, selR = 0, hlMode = "all", animTimer = null;
+
+function drawSphere(canvasId, pts, selIdx, accent) {
+  const cv = document.getElementById(canvasId);
+  const ctx = cv.getContext("2d");
+  const W = cv.width, C = W/2, R = W*0.40;
+  ctx.fillStyle = "#060a12"; ctx.fillRect(0, 0, W, W);
+  ctx.strokeStyle = "#1e3259"; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.arc(C, C, R, 0, Math.PI*2); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(C, C, R, R*0.32, 0, 0, Math.PI*2); ctx.stroke();
+  for (let i=0;i<16;i++) {
+    const [x,y,z] = pts[i];
+    const px = C + y*R, py = C - z*R;
+    const isSel = (i === selIdx);
+    ctx.beginPath();
+    ctx.arc(px, py, isSel ? 7 : (i < 8 ? 4.5 : 3.5), 0, Math.PI*2);
+    ctx.fillStyle = isSel ? "#fb7185" : (x >= 0 ? accent : "#475569");
+    ctx.fill();
+    if (isSel) { ctx.strokeStyle = "#fff"; ctx.lineWidth = 1.8; ctx.stroke(); }
+  }
+}
+
+function selectSymbol(il, ir) {
+  selL = il; selR = ir;
+  const sym = il * 16 + ir;
+  const pts = projectGlyph(il, ir);
+  const pcv = document.getElementById("preview");
+  drawGlyph(pcv.getContext("2d"), pts, pcv.width, 6.0, "#0b1326");
+  drawSphere("spL", S2L, selL, "#38bdf8");
+  drawSphere("spR", S2R, selR, "#a78bfa");
+  const [u, v] = spin4Frame(il, ir);
+  const in64 = (il < 8 && ir < 8);
+  const in22 = in22Set.has(sym);
+  const bank = sym & 7;
+  document.getElementById("symMeta").innerHTML =
+    `<b>Symbol #${sym}</b> (0x${sym.toString(16).padStart(2,'0').toUpperCase()}) &nbsp;|&nbsp; Gr̃(2,4) = (q_L[${il}], q_R[${ir}])<br>` +
+    `Nested Membership: ${in22 ? '<span style="color:var(--gold)">HoloAbjad-22 ⊂ </span>' : ''}${in64 ? '<span style="color:var(--cyan)">HoloGlyph-64 ⊂ </span>' : ''}<b>HyperGlyph-256</b><br>` +
+    `OCP pbit Bank: <b>Bank ${bank}</b> (Parity=${(bank>=4)?'ODD':'EVEN'}) | 4D Basis:<br>` +
+    `u = [${u.map(n=>n.toFixed(3)).join(', ')}]<br>` +
+    `v = [${v.map(n=>n.toFixed(3)).join(', ')}]`;
+  document.querySelectorAll(".cell").forEach((el, idx) => el.classList.toggle("sel", idx === sym));
+}
+
+// Build 16x16 = 256 grid
+const grid = document.getElementById("grid256");
+for (let il=0;il<16;il++) {
+  for (let ir=0;ir<16;ir++) {
+    const sym = il*16 + ir;
+    const div = document.createElement("div");
+    div.className = "cell" + (il < 8 && ir < 8 ? " in64" : "") + (in22Set.has(sym) ? " in22" : "");
+    const cv = document.createElement("canvas");
+    cv.width = 48; cv.height = 48;
+    drawGlyph(cv.getContext("2d"), projectGlyph(il, ir), 48, 2.5, "#0f172a");
+    div.appendChild(cv);
+    const lbl = document.createElement("span");
+    lbl.className = "idx"; lbl.textContent = sym;
+    div.appendChild(lbl);
+    div.onclick = () => selectSymbol(il, ir);
+    grid.appendChild(div);
+  }
+}
+
+function bindSphereClick(id, pts, isLeft) {
+  const cv = document.getElementById(id);
+  cv.onclick = (e) => {
+    const rect = cv.getBoundingClientRect();
+    const mx = (e.clientX - rect.left) * (cv.width / rect.width);
+    const my = (e.clientY - rect.top) * (cv.height / rect.height);
+    const C = cv.width/2, R = cv.width*0.40;
+    let best = 0, bd = 1e9;
+    for (let i=0;i<16;i++) {
+      const px = C + pts[i][1]*R, py = C - pts[i][2]*R;
+      const d = (mx-px)**2 + (my-py)**2;
+      if (d < bd) { bd = d; best = i; }
+    }
+    if (isLeft) selectSymbol(best, selR); else selectSymbol(selL, best);
+  };
+}
+bindSphereClick("spL", S2L, true);
+bindSphereClick("spR", S2R, false);
+
+function applyFilter(mode) {
+  hlMode = mode;
+  ["fAll","f64","f22"].forEach(id => document.getElementById(id).classList.remove("active"));
+  document.getElementById(mode === "all" ? "fAll" : (mode === "64" ? "f64" : "f22")).classList.add("active");
+  document.querySelectorAll(".cell").forEach((el, sym) => {
+    const il = sym >> 4, ir = sym & 15;
+    const show = mode === "all" || (mode === "64" && il < 8 && ir < 8) || (mode === "22" && in22Set.has(sym));
+    el.style.opacity = show ? "1.0" : "0.16";
+  });
+}
+document.getElementById("fAll").onclick = () => applyFilter("all");
+document.getElementById("f64").onclick = () => applyFilter("64");
+document.getElementById("f22").onclick = () => applyFilter("22");
+document.getElementById("btnAnim").onclick = (e) => {
+  if (animTimer) { clearInterval(animTimer); animTimer = null; e.target.classList.remove("active"); }
+  else {
+    e.target.classList.add("active");
+    animTimer = setInterval(() => {
+      const nxt = ((selL * 16 + selR) + 1) & 255;
+      selectSymbol(nxt >> 4, nxt & 15);
+    }, 360);
+  }
+};
+
+selectSymbol(0, 0);
+</script>
+</body>
+</html>

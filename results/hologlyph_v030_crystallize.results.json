@@ -1,0 +1,65 @@
+{
+  "elapsed_sec": 192.67,
+  "champion_cand_id": 959518,
+  "nested_22_in_64_exact": true,
+  "test1a_blind_zero_crop": {
+    "nc1_count": 20,
+    "nc1_mean_chamfer_8": 0.1501829187056037,
+    "nc1_std_chamfer_8": 0.009109824657863311,
+    "holoabjad_22_chamfer_8": 0.014501034451021438,
+    "holoabjad_22_z_8": 14.894017102454983,
+    "nc1_mean_chamfer_22": 0.14984299237417945,
+    "nc1_std_chamfer_22": 0.006060875612061122,
+    "holoabjad_22_chamfer_22": 0.01448609622513088,
+    "holoabjad_22_z_22": 22.33289458699479,
+    "square_hebrew_chamfer": 0.15488481789917644,
+    "square_hebrew_z": -0.5161349828521884,
+    "paleo_hebrew_chamfer": 0.1415942744119511,
+    "paleo_hebrew_z": 0.9427891991575451,
+    "clears_15sigma_gate": false
+  },
+  "optical_camera_stress": {
+    "trials": 256,
+    "correct": 256,
+    "accuracy_pct": 100.0,
+    "tilt_deg": 15.0,
+    "blur_sigma": 1.2,
+    "downsample_px": 32
+  },
+  "cartridges": {
+    "QR_Cartridge_180B": {
+      "payload_bytes": 180,
+      "rs16_12_wire_bytes": 260,
+      "ocp_symbol_count": 360,
+      "ocp_bank_conflicts": 0,
+      "erased_shards_healed": 4,
+      "bit_exact_roundtrip": true,
+      "daat20_tamper_caught": 128,
+      "obstruction_theorem1_honored": true
+    },
+    "QR_Cartridge_1024B": {
+      "payload_bytes": 1024,
+      "rs16_12_wire_bytes": 1396,
+      "ocp_symbol_count": 1925,
+      "ocp_bank_conflicts": 0,
+      "erased_shards_healed": 4,
+      "bit_exact_roundtrip": true,
+      "daat20_tamper_caught": 128,
+      "obstruction_theorem1_honored": true
+    },
+    "NC_CSPRNG_1024B": {
+      "payload_bytes": 1024,
+      "rs16_12_wire_bytes": 1396,
+      "ocp_symbol_count": 1925,
+      "ocp_bank_conflicts": 0,
+      "erased_shards_healed": 4,
+      "bit_exact_roundtrip": true,
+      "daat20_tamper_caught": 128,
+      "obstruction_theorem1_honored": true
+    }
+  },
+  "artifacts": {
+    "holoabjad_22_svg": "results/holoabjad_22_specimen.svg",
+    "hologlyph_64_png": "results/hologlyph_64_cartridge.png"
+  }
+}

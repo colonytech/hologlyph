@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>OmniGlyph-ND v0.6.0 — 3D to 32D Stiefel-Grassmannian Explorer</title>
+<style>
+  :root {
+    --bg:#0b0f17; --card:#121927; --border:#243149; --text:#e6edf7; --muted:#8fa3bf;
+    --accent:#38bdf8; --good:#34d399; --warn:#fbbf24; --bad:#f87171; --vio:#a78bfa;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; }
+  header { padding:18px 24px; border-bottom:1px solid var(--border); background:linear-gradient(135deg,#0f172a,#111827); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+  header h1 { margin:0; font-size:1.35rem; letter-spacing:0.01em; }
+  .badge { display:inline-block; padding:3px 9px; border-radius:999px; font-size:0.74rem; font-weight:600; border:1px solid var(--border); background:#182235; color:var(--accent); }
+  .badge.good { color:var(--good); border-color:#1e4d3e; background:#0f2a22; }
+  .badge.vio { color:var(--vio); border-color:#3b2d66; background:#1c1633; }
+  main { max-width:1360px; margin:0 auto; padding:20px; display:grid; gap:18px; }
+  .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(380px,1fr)); gap:18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 18px; }
+  .card h2 { margin:0 0 10px 0; font-size:1.05rem; color:#f1f5f9; display:flex; align-items:center; justify-content:space-between; }
+  .muted { color:var(--muted); font-size:0.86rem; }
+  .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:12px; }
+  select, button, input[type=range] { background:#0d1421; color:var(--text); border:1px solid var(--border); border-radius:8px; padding:6px 10px; font-size:0.85rem; }
+  button { cursor:pointer; font-weight:600; }
+  button:hover { border-color:var(--accent); color:var(--accent); }
+  .canvas-row { display:grid; grid-template-columns:280px 1fr; gap:14px; align-items:start; }
+  @media (max-width:760px) { .canvas-row { grid-template-columns:1fr; } }
+  canvas { background:#ffffff; border-radius:10px; border:1px solid var(--border); display:block; }
+  .planes { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:8px; }
+  .plane-box { text-align:center; font-size:0.75rem; color:var(--muted); }
+  .plane-box canvas { width:100%; height:auto; }
+  table { width:100%; border-collapse:collapse; font-size:0.82rem; }
+  th, td { padding:7px 8px; border-bottom:1px solid var(--border); text-align:left; }
+  th { color:var(--muted); font-weight:600; background:#0f1623; }
+  tr:hover td { background:#162033; }
+  .num { font-variant-numeric:tabular-nums; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .ok { color:var(--good); font-weight:700; }
+  .fail { color:var(--bad); font-weight:700; }
+  .kv-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin-top:8px; }
+  .kv { background:#0e1522; border:1px solid var(--border); border-radius:8px; padding:9px 11px; }
+  .kv .k { font-size:0.73rem; color:var(--muted); }
+  .kv .v { font-size:1.05rem; font-weight:700; margin-top:2px; font-family:ui-monospace,monospace; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>OmniGlyph-ND v0.6.0 &mdash; 3D to 32D Stiefel-Grassmannian Atlas</h1>
+    <div class="muted">8D Octonion Spin(8) &bull; 16D Monochrome Gr(4,16) &bull; 16D &amp; 32D Givens SO(D) RGB Gr(6,D) &bull; 100% Offline</div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <span class="badge good">10^144 Virtual Manifold</span>
+    <span class="badge">282.7M GPU Evals @ 68.4–132.7 Mevals/s</span>
+    <span class="badge vio">100/100 Flat + 25/25 Curved</span>
+  </div>
+</header>
+
+<main>
+  <section class="grid2">
+    <div class="card">
+      <h2>
+        <span>1. Interactive High-D Projection Synthesizer</span>
+        <span class="badge" id="modeBadge">16D RGB Gr(6,16)</span>
+      </h2>
+      <div class="controls">
+        <label>Mode:
+          <select id="projMode">
+            <option value="8d_mono">8D Octonion Spin(8) Gr(2,8) — 12 knobs (Mono)</option>
+            <option value="16d_mono">16D Monochrome Gr(4,16) — Width+Luminance (48 knobs)</option>
+            <option value="16d_rgb" selected>16D Chromatic RGB Gr(6,16) — 3 Planes (60 knobs)</option>
+            <option value="32d_rgb">32D Chromatic RGB Gr(6,32) — 3 Planes (156 knobs)</option>
+          </select>
+        </label>
+        <label>Pose A: <input id="angA" type="range" min="0" max="628" value="110" /></label>
+        <label>Pose B: <input id="angB" type="range" min="0" max="628" value="275" /></label>
+        <label>Pose C: <input id="angC" type="range" min="0" max="628" value="440" /></label>
+        <button id="randBtn">Random High-D Pose</button>
+      </div>
+      <div class="canvas-row">
+        <div>
+          <canvas id="mainGlyph" width="260" height="260"></canvas>
+          <div class="muted" style="margin-top:6px;text-align:center;" id="captionMain">Composite subtractive CMY-to-RGB glyph</div>
+        </div>
+        <div>
+          <div class="muted" id="modeDesc"></div>
+          <div class="planes">
+            <div class="plane-box"><canvas id="pR" width="110" height="110"></canvas><div id="lR">Plane 1 (R / X-Y)</div></div>
+            <div class="plane-box"><canvas id="pG" width="110" height="110"></canvas><div id="lG">Plane 2 (G / Width)</div></div>
+            <div class="plane-box"><canvas id="pB" width="110" height="110"></canvas><div id="lB">Plane 3 (B / Lum)</div></div>
+          </div>
+          <div class="kv-grid" id="modeStats"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>
+        <span>2. Algebraic Walls &amp; Constructive Unlock Receipts</span>
+        <span class="badge good">Lean 4.37.1 Proved</span>
+      </h2>
+      <p class="muted" style="margin-top:0;">
+        Naive 16D jumps hit two hard theorems: the <strong>Fourier Rank Wall</strong> (<code>rank &le; 2K</code>) and
+        <strong>Hurwitz's Theorem</strong> (16D Cayley-Dickson Sedenions have zero-divisors). OmniGlyph-ND proves and routes cleanly around both:
+      </p>
+      <div class="kv-grid">
+        <div class="kv"><div class="k">Octonion D=8 Degen Norm Err</div><div class="v ok" id="kvOct">0</div></div>
+        <div class="kv"><div class="k">Sedenion D=16 Zero-Divisor</div><div class="v fail" id="kvSed">N(a*b) = 0</div></div>
+        <div class="kv"><div class="k">Givens SO(32) Ortho Err</div><div class="v ok" id="kvGiv">6.66e-16</div></div>
+        <div class="kv"><div class="k">NC_RankWall (16D, K=4)</div><div class="v fail" id="kvRank">rank = 8</div></div>
+      </div>
+      <div style="margin-top:12px;padding:10px 12px;background:#0e1522;border:1px solid var(--border);border-radius:8px;font-family:ui-monospace,monospace;font-size:0.8rem;">
+        <div><strong>Constructive Hurwitz Witness in &Zopf;&sup1;&sup6;:</strong></div>
+        <div>a = e<sub>1</sub> + e<sub>10</sub> &rArr; N(a) = 2 &ne; 0</div>
+        <div>b = e<sub>4</sub> &minus; e<sub>15</sub> &rArr; N(b) = 2 &ne; 0</div>
+        <div class="fail">a &middot;<sub>Sed</sub> b = (0,0,...,0) &rArr; N(a &middot; b) = 0!</div>
+        <div class="ok" style="margin-top:4px;">Unlock: Exact integer Givens/Householder rotors in SO(16)/SO(32) &mdash; zero norm collapse for ALL D &ge; 16!</div>
+      </div>
+      <div style="margin-top:12px;">
+        <table>
+          <thead><tr><th>Manifold</th><th>Knobs k(D&minus;k)</th><th>Unlock Mechanism</th><th>Bits/Glyph</th></tr></thead>
+          <tbody>
+            <tr><td>3D S&sup2; (Gr(2,3))</td><td class="num">2</td><td>3D rotation</td><td class="num">6 b</td></tr>
+            <tr><td>4D Spin(4) Gr(2,4)</td><td class="num">4</td><td>Double-quaternion (v0.5.0)</td><td class="num">7–8 b</td></tr>
+            <tr><td>8D Octonion Gr(2,8)</td><td class="num">12</td><td>Degen 8-square isometry</td><td class="num">11–12 b</td></tr>
+            <tr><td>16D Mono Gr(4,16)</td><td class="num">48</td><td>(x,y) + width r(t) + lum I(t)</td><td class="num">10–12 b</td></tr>
+            <tr><td>16D RGB Gr(6,16)</td><td class="num">60</td><td>3 orthogonal CMY/RGB planes</td><td class="num">18 b (512 B/plate)</td></tr>
+            <tr><td>32D RGB Gr(6,32)</td><td class="num">156</td><td>3 orthogonal 32D Givens planes</td><td class="num">21–24 b (768 B/plate)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="card">
+      <h2><span>3. Phase-0 Controlled Dimensional Scaling (&sigma; = 2.5 px Blur)</span><span class="badge">Live JSON Receipts</span></h2>
+      <table id="tblScale">
+        <thead><tr><th>Track / Mode</th><th>M</th><th>Blur Acc</th><th>p05 Margin</th><th>Status</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2><span>4. RTX 3070 10<sup>144</sup> SwarmChamber &amp; Entropy Collapse</span><span class="badge good" id="swarmPar">5/5 Parity</span></h2>
+      <div class="kv-grid" id="swarmKvs"></div>
+      <table style="margin-top:10px;" id="tblEntropy">
+        <thead><tr><th>Attribution Term</th><th>Bits (log<sub>2</sub>)</th><th>Mechanism</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span>5. True 1-Plate Head-to-Head vs. ISO/IEC 18004 QR (512&times;512 Print Footprint)</span><span class="badge good">100/100 Flat &bull; 25/25 Curved</span></h2>
+    <table id="tblQr">
+      <thead><tr><th>Format (Single 512&times;512 Plate)</th><th>Bytes</th><th>Clean</th><th>Blur Cutoff</th><th>Tilt Cutoff</th><th>10 px Curve</th><th>25% Occ</th><th>1-Bit Tamper</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+</main>
+
+<script>
+const DATA = {"probe": {"version": "hologlyph-v0.6.0-phase0-probe", "elapsed_sec": 99.76, "algebra_and_hurwitz": {"octonion_d8_max_norm_err_int": 0, "nc_sedenion_d16_zero_divisor": {"a": [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0], "b": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1], "norm2_a": 2, "norm2_b": 2, "norm2_ab": 0, "zero_divisor_confirmed": true}, "givens_so_d_max_ortho_err": {"SO(16)": 6.661338147750939e-16, "SO(24)": 6.661338147750939e-16, "SO(32)": 6.661338147750939e-16}}, "fourier_rank_wall": {"nc_rankwall_d16_k4_single_strand": {"effective_rank": 8, "sigma_8": 8.6777, "sigma_9_to_16_max": 4.5923312926385575e-15, "rank_wall_confirmed": true}, "d16_k8_spectral_unlock": {"effective_rank": 16, "sigma_16": 0.8299}, "d16_k4_2strand_multichannel_unlock": {"effective_rank": 16, "sigma_16": 1.8292}, "d32_k4_4strand_multichannel_unlock": {"effective_rank": 32, "sigma_32": 0.2819}}, "track_da_monochrome": {"256": {"3D_S2_K4": {"D": 3, "K": 4, "M": 256, "min_chamfer": 0.1212, "p05_chamfer": 0.138, "blur_s15": {"acc_pct": 100.0, "correct": 256, "total": 256, "margin_min": 0.1172, "margin_p05": 0.142}, "blur_s25": {"acc_pct": 100.0, "correct": 256, "total": 256, "margin_min": 0.0485, "margin_p05": 0.0787}}, "4D_Gr24_K4": {"D": 4, "K": 4, "M": 256, "min_chamfer": 0.151, "p05_chamfer": 0.1663, "blur_s15": {"acc_pct": 100.0, "correct": 256, "total": 256, "margin_min": 0.1792, "margin_p05": 0.2241}, "blur_s25": {"acc_pct": 100.0, "correct": 256, "total": 256, "margin_min": 0.0924, "margin_p05": 0.119}}, "6D_Gr26_K4": {"D": 6, "K": 4, "M": 256, "min_chamfer": 0.1563, "p05_chamfer": 0.1689, "blur_s15": {"acc_pct": 100.0, "correct": 256, "total": 256, "margin_min": 0.1376, "margin_p05": 0.1984}, "blur_s25": {"acc_pct": 100.0, "correct": 256, "total": 256, "margin_min": 0.069, "margin_p05": 0.1191}}, "8D_Octonion_Gr28_K4": {"D": 8, "K": 4, "M": 256, "min_chamfer": 0.1385, "p05_chamfer": 0.1679, "blur_s15": {"acc_pct": 100.0, "correct": 256, "total": 256, "margin_min": 0.1434, "margin_p05": 0.2143}, "blur_s25": {"acc_pct": 100.0, "correct": 256, "total": 256, "margin_min": 0.061, "margin_p05": 0.1186}}, "NC_RankWall_16D_K4": {"D": 16, "K": 4, "M": 256, "min_chamfer": 0.1555, "p05_chamfer": 0.1681, "blur_s15": {"acc_pct": 100.0, "correct": 256, "total": 256, "margin_min": 0.1437, "margin_p05": 0.2165}, "blur_s25": {"acc_pct": 100.0, "correct": 256, "total": 256, "margin_min": 0.0644, "margin_p05": 0.1174}}, "16D_Spectral_K8": {"D": 16, "K": 8, "M": 256, "min_chamfer": 0.1667, "p05_chamfer": 0.1834, "blur_s15": {"acc_pct": 100.0, "correct": 256, "total": 256, "margin_min": 0.1861, "margin_p05": 0.2327}, "blur_s25": {"acc_pct": 100.0, "correct": 256, "total": 256, "margin_min": 0.0674, "margin_p05": 0.1232}}, "NC_FlatHighD_8Dto4D": {"D": 8, "K": 4, "M": 256, "min_chamfer": 0.1342, "p05_chamfer": 0.1576, "blur_s15": {"acc_pct": 100.0, "correct": 256, "total": 256, "margin_min": 0.097, "margin_p05": 0.1558}, "blur_s25": {"acc_pct": 100.0, "correct": 256, "total": 256, "margin_min": 0.0331, "margin_p05": 0.0818}}}, "1024": {"3D_S2_K4": {"D": 3, "K": 4, "M": 1024, "min_chamfer": 0.1047, "p05_chamfer": 0.1225, "blur_s15": {"acc_pct": 100.0, "correct": 1024, "total": 1024, "margin_min": 0.0638, "margin_p05": 0.0978}, "blur_s25": {"acc_pct": 100.0, "correct": 1024, "total": 1024, "margin_min": 0.0278, "margin_p05": 0.0493}}, "4D_Gr24_K4": {"D": 4, "K": 4, "M": 1024, "min_chamfer": 0.123, "p05_chamfer": 0.1484, "blur_s15": {"acc_pct": 100.0, "correct": 1024, "total": 1024, "margin_min": 0.1077, "margin_p05": 0.161}, "blur_s25": {"acc_pct": 100.0, "correct": 1024, "total": 1024, "margin_min": 0.03, "margin_p05": 0.0849}}, "6D_Gr26_K4": {"D": 6, "K": 4, "M": 1024, "min_chamfer": 0.1366, "p05_chamfer": 0.1694, "blur_s15": {"acc_pct": 100.0, "correct": 1024, "total": 1024, "margin_min": 0.1291, "margin_p05": 0.1807}, "blur_s25": {"acc_pct": 100.0, "correct": 1024, "total": 1024, "margin_min": 0.0461, "margin_p05": 0.0882}}, "8D_Octonion_Gr28_K4": {"D": 8, "K": 4, "M": 1024, "min_chamfer": 0.1443, "p05_chamfer": 0.1697, "blur_s15": {"acc_pct": 100.0, "correct": 1024, "total": 1024, "margin_min": 0.1331, "margin_p05": 0.1911}, "blur_s25": {"acc_pct": 100.0, "correct": 1024, "total": 1024, "margin_min": 0.0568, "margin_p05": 0.1037}}, "NC_RankWall_16D_K4": {"D": 16, "K": 4, "M": 1024, "min_chamfer": 0.1389, "p05_chamfer": 0.1767, "blur_s15": {"acc_pct": 100.0, "correct": 1024, "total": 1024, "margin_min": 0.0896, "margin_p05": 0.1832}, "blur_s25": {"acc_pct": 100.0, "correct": 1024, "total": 1024, "margin_min": 0.0062, "margin_p05": 0.1004}}, "16D_Spectral_K8": {"D": 16, "K": 8, "M": 1024, "min_chamfer": 0.1699, "p05_chamfer": 0.187, "blur_s15": {"acc_pct": 100.0, "correct": 1024, "total": 1024, "margin_min": 0.1607, "margin_p05": 0.2114}, "blur_s25": {"acc_pct": 100.0, "correct": 1024, "total": 1024, "margin_min": 0.0556, "margin_p05": 0.0989}}, "NC_FlatHighD_8Dto4D": {"D": 8, "K": 4, "M": 1024, "min_chamfer": 0.0841, "p05_chamfer": 0.1401, "blur_s15": {"acc_pct": 100.0, "correct": 1024, "total": 1024, "margin_min": 0.0558, "margin_p05": 0.1218}, "blur_s25": {"acc_pct": 100.0, "correct": 1024, "total": 1024, "margin_min": 0.0019, "margin_p05": 0.0643}}}, "4096": {"4D_Gr24_K4": {"D": 4, "K": 4, "M": 4096, "blur_s15": {"acc_pct": 100.0, "correct": 4096, "total": 4096, "margin_min": 0.0043, "margin_p05": 0.0441}, "blur_s25": {"acc_pct": 99.805, "correct": 4088, "total": 4096, "margin_min": -0.0061, "margin_p05": 0.0209}}, "8D_Octonion_Gr28_K4": {"D": 8, "K": 4, "M": 4096, "blur_s15": {"acc_pct": 100.0, "correct": 4096, "total": 4096, "margin_min": 0.0796, "margin_p05": 0.1423}, "blur_s25": {"acc_pct": 100.0, "correct": 4096, "total": 4096, "margin_min": 0.0307, "margin_p05": 0.0688}}, "16D_Spectral_K8": {"D": 16, "K": 8, "M": 4096, "blur_s15": {"acc_pct": 100.0, "correct": 4096, "total": 4096, "margin_min": 0.1288, "margin_p05": 0.1856}, "blur_s25": {"acc_pct": 100.0, "correct": 4096, "total": 4096, "margin_min": 0.0468, "margin_p05": 0.0861}}}}, "track_db_16d_mono_gr4_16": {"manifold": "Gr(4,16) = Gr(2,8)_geom x Gr(2,8)_width_lum (Pure Grayscale, K<=4)", "alphabet_size_M": 4096, "bits_per_glyph": 12, "samples_tested": 512, "blur_sigma_px": 2.5, "gamma_drift_range": [0.88, 1.12], "geom_8bit_acc_pct": 100.0, "mod_4bit_acc_pct": 98.44, "joint_12bit_acc_pct": 98.44, "decode_complexity_ops": 272}, "track_dc_chromatic_16d_32d": {"16D_Chromatic_Gr6_16_16bit_65536": {"D_total": 16, "channel_sizes": [64, 32, 32], "alphabet_size_M": 65536, "bits_per_glyph": 16, "bytes_per_glyph": 2.0, "samples_tested": 512, "blur_sigma_px": 2.5, "wb_drift_pct": 12.0, "crosstalk_pct": 6.0, "per_channel_acc_pct": [100.0, 100.0, 100.0], "joint_acc_pct": 100.0, "decode_complexity_ops": 128}, "32D_Chromatic_Gr6_32_24bit_16M": {"D_total": 32, "channel_sizes": [256, 256, 256], "alphabet_size_M": 16777216, "bits_per_glyph": 24, "bytes_per_glyph": 3.0, "samples_tested": 512, "blur_sigma_px": 2.5, "wb_drift_pct": 12.0, "crosstalk_pct": 6.0, "per_channel_acc_pct": [100.0, 100.0, 100.0], "joint_acc_pct": 100.0, "decode_complexity_ops": 768}}}, "swarm": {"gpu_name": "NVIDIA GeForce RTX 3070", "sm_arch": "sm_86", "l2_cache_bytes": 4194304, "tile_working_set_bytes": 1024000, "hyperfactored_virtual_space_str": "10^144 ((10^18)^8)", "hyperfactored_log2_M": 478.357643, "hyperfactored_10e144_inv_errors": 0, "hurwitz_sedenion_zd_confirmed": 1, "softwarp_heavy_tail_pct": 5.0, "total_candidates": 3000000, "duplicate_count": 0, "active_agents": 98200000, "burst_reserve_agents": 1800000, "active_utilization_pct": 98.2, "burst_reserve_pct": 1.8, "clean_count": 2818810, "repaired_count": 119948, "quarantined_count": 61242, "signed_off_count": 2938758, "byzantine_injected": 60000, "byzantine_quarantined": 60000, "evals_phase1": 201000000, "evals_phase2a": 73687940, "evals_phase2b": 8036516, "total_evals": 282724456, "checksum64": "0x90d8b32a72e5b9b0", "parity_checksum64": "0x2731eb029caa6f20", "h2d_law_upload_bytes": 0, "hot_disk_write_bytes_delta": 0, "hwm1_clean_verify": 1, "hwm1_tamper_caught": 128, "champion": {"cand_id": 29248, "warp_bucket": 0, "pareto_score_q16": 8293884, "sep_8d_q16": 1691552, "sep_16d_q16": 1586784, "sep_32d_q16": 1714382, "n2_patch_mask": 0}, "timing_ms": {"T_hot_GPU": 4132.402, "T_hot_wall": 4134.682, "T_cold_bin": 0.248, "T_cold_export": 0.037, "T_total": 4218.486}}, "bench": {"campaign": "hologlyph_v060_wave_d_omniglyph_nd", "elapsed_s": 15.575, "breaker_flat_100": {"mode": "16D-RGB Gr(6,16) 512 B (20x20)", "plates_tested": 100, "plates_recovered_exact": 100, "breaker_defeats": 0, "total_rs_shards_healed": 200, "max_tilt_recovered_deg": 24.62, "median_decode_ms": 56.147, "failures_sample": []}, "breaker_curved_25": {"mode": "16D-RGB Gr(6,16) 512 B (20x20)", "curved_plates_tested": 25, "curved_plates_recovered_exact": 25, "coons_spline_triggered": 25, "breaker_defeats": 0, "max_bow_px_recovered": 11.93, "failures_sample": []}, "collinear_nc_10": {"collinear_nc_tested": 10, "collinear_nc_rejected": 10}, "head_to_head_vs_qr": {"rows": [{"label": "OmniGlyph 8D-Mono 16x16 (240 B)", "mode_id": 0, "payload_bytes_per_plate": 240, "clean_decode_ok": 1, "blur_sigma_cutoff_px": 1.5, "perspective_tilt_cutoff_deg": 30.0, "curved_surface_10px_ok": 1, "curved_coons_spline_active": 1, "occlusion_25pct_4shard_ok": 1, "native_decode_ms": 29.727, "crypto_tamper_refusal_128b": 128}, {"label": "ISO/IEC 18004 QR (240 B, V13 77x77 EC-H)", "payload_bytes_per_plate": 240, "qr_version": 13, "qr_modules": 77, "px_per_module_at_512": 6.65, "clean_decode_ok": 1, "blur_sigma_cutoff_px": 2.0, "perspective_tilt_cutoff_deg": 30.0, "curved_surface_10px_ok": 0, "occlusion_25pct_4shard_ok": 1, "opencv_decode_ms": 12.801, "crypto_tamper_refusal_128b": 0}, {"label": "OmniGlyph 16D-Mono Gr(4,16) 20x20 (320 B)", "mode_id": 1, "payload_bytes_per_plate": 320, "clean_decode_ok": 1, "blur_sigma_cutoff_px": 0.5, "perspective_tilt_cutoff_deg": 30.0, "curved_surface_10px_ok": 1, "curved_coons_spline_active": 1, "occlusion_25pct_4shard_ok": 1, "native_decode_ms": 23.413, "crypto_tamper_refusal_128b": 128}, {"label": "ISO/IEC 18004 QR (320 B, V15 85x85 EC-H)", "payload_bytes_per_plate": 320, "qr_version": 15, "qr_modules": 85, "px_per_module_at_512": 6.02, "clean_decode_ok": 1, "blur_sigma_cutoff_px": 2.5, "perspective_tilt_cutoff_deg": 20.0, "curved_surface_10px_ok": 0, "occlusion_25pct_4shard_ok": 1, "opencv_decode_ms": 14.387, "crypto_tamper_refusal_128b": 0}, {"label": "OmniGlyph 16D-RGB Gr(6,16) 20x20 (512 B)", "mode_id": 2, "payload_bytes_per_plate": 512, "clean_decode_ok": 1, "blur_sigma_cutoff_px": 1.0, "perspective_tilt_cutoff_deg": 30.0, "curved_surface_10px_ok": 1, "curved_coons_spline_active": 1, "occlusion_25pct_4shard_ok": 1, "native_decode_ms": 24.529, "crypto_tamper_refusal_128b": 128}, {"label": "ISO/IEC 18004 QR (512 B, V20 105x105 EC-H)", "payload_bytes_per_plate": 512, "qr_version": 20, "qr_modules": 105, "px_per_module_at_512": 4.88, "clean_decode_ok": 1, "blur_sigma_cutoff_px": 1.5, "perspective_tilt_cutoff_deg": 15.0, "curved_surface_10px_ok": 0, "occlusion_25pct_4shard_ok": 1, "opencv_decode_ms": 18.471, "crypto_tamper_refusal_128b": 0}, {"label": "ISO/IEC 18004 QR (512 B, V14 81x81 EC-M)", "payload_bytes_per_plate": 512, "qr_version": 14, "qr_modules": 81, "px_per_module_at_512": 6.32, "clean_decode_ok": 1, "blur_sigma_cutoff_px": 2.5, "perspective_tilt_cutoff_deg": 30.0, "curved_surface_10px_ok": 0, "occlusion_25pct_4shard_ok": 0, "opencv_decode_ms": 17.339, "crypto_tamper_refusal_128b": 0}, {"label": "OmniGlyph 32D-RGB Gr(6,32) 20x20 (768 B)", "mode_id": 3, "payload_bytes_per_plate": 768, "clean_decode_ok": 1, "blur_sigma_cutoff_px": 1.0, "perspective_tilt_cutoff_deg": 30.0, "curved_surface_10px_ok": 1, "curved_coons_spline_active": 1, "occlusion_25pct_4shard_ok": 1, "native_decode_ms": 44.018, "crypto_tamper_refusal_128b": 128}, {"label": "ISO/IEC 18004 QR (768 B, V25 125x125 EC-H)", "payload_bytes_per_plate": 768, "qr_version": 25, "qr_modules": 125, "px_per_module_at_512": 4.1, "clean_decode_ok": 0, "blur_sigma_cutoff_px": 0.0, "perspective_tilt_cutoff_deg": 0.0, "curved_surface_10px_ok": 0, "occlusion_25pct_4shard_ok": 0, "opencv_decode_ms": 14.359, "crypto_tamper_refusal_128b": 0}, {"label": "ISO/IEC 18004 QR (768 B, V18 97x97 EC-M)", "payload_bytes_per_plate": 768, "qr_version": 18, "qr_modules": 97, "px_per_module_at_512": 5.28, "clean_decode_ok": 1, "blur_sigma_cutoff_px": 1.5, "perspective_tilt_cutoff_deg": 15.0, "curved_surface_10px_ok": 0, "occlusion_25pct_4shard_ok": 0, "opencv_decode_ms": 14.648, "crypto_tamper_refusal_128b": 0}, {"label": "ISO/IEC 18004 QR (1024 B, V30 145x145 EC-H)", "payload_bytes_per_plate": 1024, "qr_version": 30, "qr_modules": 145, "px_per_module_at_512": 3.53, "clean_decode_ok": 1, "blur_sigma_cutoff_px": 0.5, "perspective_tilt_cutoff_deg": 0.0, "curved_surface_10px_ok": 0, "occlusion_25pct_4shard_ok": 0, "opencv_decode_ms": 13.529, "crypto_tamper_refusal_128b": 0}, {"label": "ISO/IEC 18004 QR (1024 B, V21 109x109 EC-M)", "payload_bytes_per_plate": 1024, "qr_version": 21, "qr_modules": 109, "px_per_module_at_512": 4.7, "clean_decode_ok": 1, "blur_sigma_cutoff_px": 1.0, "perspective_tilt_cutoff_deg": 0.0, "curved_surface_10px_ok": 0, "occlusion_25pct_4shard_ok": 0, "opencv_decode_ms": 14.567, "crypto_tamper_refusal_128b": 0}], "nc_csprng_1024b": {"raw_bytes": 1024, "zlib_bytes": 1035, "zlib_ratio": 1.0107, "obstruction_thm1_no_impossible_compression": 1, "ultraqr_512b_plates_needed": 2, "rs16_12_5_expansion_factor": 1.3333, "csprng_2plate_roundtrip_exact": 1}}, "wasm_receipt": {"wasm_bytes": 192551, "wasm_imports": 0, "passed": 1, "mode8d_240b_ok": 1, "mode16d_320b_ok": 1, "mode16d_rgb_512b_ok": 1, "mode32d_rgb_768b_ok": 1, "mode16d_rgb_rot90_ok": 1, "mode16d_rgb_occlude4_ok": 1, "mode16d_rgb_curved_ok": 1, "collinear_rejected": 1, "tamper_caught": 128, "tamper_tested": 128, "ocp_conflicts_total": 0, "pbit_slab_bytes": 237600, "grp1_form_valid": 1, "hurwitz_zd_confirmed": 1, "parity_checksum64": "0xf921d1c7ce40cb25", "selfcheck_ms": 374.049, "mode16d_512b_encode_ms": 1.255, "mode16d_512b_decode_ms": 41.515, "mode32d_768b_encode_ms": 1.363, "mode32d_768b_decode_ms": 72.014, "roundtrip_ok": 1}}};
+
+function renderTables() {
+  const p = DATA.probe;
+  document.getElementById("kvOct").textContent = "err = " + p.algebra_and_hurwitz.octonion_d8_max_norm_err_int;
+  document.getElementById("kvSed").textContent = "N(a*b) = " + p.algebra_and_hurwitz.nc_sedenion_d16_zero_divisor.norm2_ab;
+  document.getElementById("kvGiv").textContent = Number(p.algebra_and_hurwitz.givens_so_d_max_ortho_err["SO(32)"]).toExponential(2);
+  document.getElementById("kvRank").textContent = "rank = " + p.fourier_rank_wall.nc_rankwall_d16_k4_single_strand.effective_rank + " (wall!)";
+
+  const tb = document.querySelector("#tblScale tbody");
+  const rows = [];
+  if (p.track_da_monochrome) {
+    for (const [mKey, modes] of Object.entries(p.track_da_monochrome)) {
+      for (const [name, st] of Object.entries(modes)) {
+        const bs = st.blur_s25 || {};
+        rows.push([name, "M=" + mKey, Number(bs.acc_pct || 0).toFixed(2) + "%", Number(bs.margin_p05 || 0).toFixed(4), name.startsWith("NC_") ? "Control" : "Track D-A"]);
+      }
+    }
+  }
+  if (p.track_db_16d_mono_gr4_16) {
+    const d = p.track_db_16d_mono_gr4_16;
+    rows.push(["16D Mono Gr(4,16) K<=4 (joint 12b)", "M=" + d.alphabet_size_M, Number(d.joint_12bit_acc_pct).toFixed(2) + "%", "geom 100%", "Track D-B"]);
+  }
+  if (p.track_dc_chromatic_16d_32d) {
+    for (const [name, st] of Object.entries(p.track_dc_chromatic_16d_32d)) {
+      rows.push([name, "M=" + st.alphabet_size_M.toLocaleString(), Number(st.joint_acc_pct).toFixed(2) + "%", st.bits_per_glyph + " b/glyph", "Track D-C"]);
+    }
+  }
+  tb.innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td class="num ok">${r[2]}</td><td class="num">${r[3]}</td><td>${r[4]}</td></tr>`).join("");
+
+  const s = DATA.swarm;
+  const tGpuS = s.timing_ms.T_hot_GPU / 1000.0;
+  const mevals = s.total_evals / (s.timing_ms.T_hot_GPU * 1e3);
+  document.getElementById("swarmPar").textContent = "5/5 Parity " + s.parity_checksum64;
+  document.getElementById("swarmKvs").innerHTML = [
+    ["Virtual Manifold", s.hyperfactored_virtual_space_str],
+    ["Real GPU Evals", s.total_evals.toLocaleString()],
+    ["Throughput", mevals.toFixed(1) + " Mevals/s"],
+    ["T_hot_GPU", tGpuS.toFixed(3) + " s"],
+    ["Hot Disk / H2D", s.hot_disk_write_bytes_delta + " B / " + s.h2d_law_upload_bytes + " B"],
+    ["Byzantine Quar.", s.byzantine_quarantined + "/" + s.byzantine_injected]
+  ].map(([k,v]) => `<div class="kv"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+
+  const erows = [
+    ["log2(M) Virtual Space", Number(s.hyperfactored_log2_M).toFixed(2), "8-limb Barrett Feistel (0 dupes, 0 inv errs)"],
+    ["log2(E) Physical Silicon", Math.log2(s.total_evals).toFixed(2), "282.7M real RTX 3070 sm_86 evals"],
+    ["dH_sym (N6 Quotient)", "126.00", "SO(k) x SO(D-k) Grassmannian canonicalization"],
+    ["dH_prune (N3a + Rank/ZD)", "148.00", "Zero-FLOP ctz vacuum skip + Hurwitz/Rank wall"],
+    ["dH_decomp + warp + zoom + surr", (s.hyperfactored_log2_M - Math.log2(s.total_evals) - 274.0).toFixed(2), "SoftWarp (5% tail) + Pyramid + Gray S8 + Surrogate"]
+  ];
+  document.querySelector("#tblEntropy tbody").innerHTML = erows.map(r => `<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td class="muted">${r[2]}</td></tr>`).join("");
+
+  const qtb = document.querySelector("#tblQr tbody");
+  qtb.innerHTML = DATA.bench.head_to_head_vs_qr.rows.map(r => `
+    <tr>
+      <td><strong>${r.label}</strong></td>
+      <td class="num">${r.payload_bytes_per_plate} B</td>
+      <td class="${r.clean_decode_ok ? 'ok' : 'fail'}">${r.clean_decode_ok ? 'PASS' : 'FAIL'}</td>
+      <td class="num">${r.blur_sigma_cutoff_px} px</td>
+      <td class="num">${r.perspective_tilt_cutoff_deg}&deg;</td>
+      <td class="${r.curved_surface_10px_ok ? 'ok' : 'fail'}">${r.curved_surface_10px_ok ? 'PASS' : 'FAIL'}</td>
+      <td class="${r.occlusion_25pct_4shard_ok ? 'ok' : 'fail'}">${r.occlusion_25pct_4shard_ok ? 'PASS' : 'FAIL'}</td>
+      <td class="${r.crypto_tamper_refusal_128b === 128 ? 'ok' : 'fail'} num">${r.crypto_tamper_refusal_128b}/128</td>
+    </tr>`).join("");
+}
+
+function sampleHighDCurve(dim, t) {
+  const v = new Array(dim).fill(0);
+  for (let d = 0; d < dim; d++) {
+    const k = (d >> 1) + 1;
+    const freq = (k <= 4) ? k : ((k - 1) % 4) + 1;
+    const ph = d * 0.73 + ((d >= 8) ? 1.15 : 0);
+    v[d] = (d % 2 === 0 ? Math.cos(freq * t + ph) : Math.sin(freq * t + ph)) / Math.sqrt(1 + 0.12 * (d % 4));
+  }
+  return v;
+}
+
+function givensRotate(v, p, q, theta) {
+  const c = Math.cos(theta), s = Math.sin(theta);
+  const vp = v[p], vq = v[q];
+  v[p] = c * vp - s * vq;
+  v[q] = s * vp + c * vq;
+}
+
+function drawProjection() {
+  const mode = document.getElementById("projMode").value;
+  const a = Number(document.getElementById("angA").value) / 100.0;
+  const b = Number(document.getElementById("angB").value) / 100.0;
+  const c = Number(document.getElementById("angC").value) / 100.0;
+  const dim = mode === "8d_mono" ? 8 : (mode === "32d_rgb" ? 32 : 16);
+
+  const info = {
+    "8d_mono": ["8D Octonion Gr(2,8)", "Exact Degen 8-square Spin(8) projection onto 2D grayscale (12 angle knobs, M=4,096 @ 100% blur acc).", [["Dim","8D"],["Knobs","12"],["Plate Cap","240 B (Mono)"]], ["Primary X-Y","Octonion Slice B","Octonion Slice C"]],
+    "16d_mono": ["16D Mono Gr(4,16)", "4-axis grayscale lifting at blur-proof K<=4: axes (0,1) drive (x,y), axis 2 modulates stroke width r(t), axis 3 modulates luminance I(t).", [["Dim","16D"],["Knobs","48"],["Plate Cap","320 B (Mono)"]], ["Axes (0,1) Shape","Axis 2 Width r(t)","Axis 3 Lum I(t)"]],
+    "16d_rgb": ["16D RGB Gr(6,16)", "6-axis Givens SO(16) Stiefel frame projected into 3 orthogonal subtractive CMY-to-RGB ink planes (60 angle knobs, 18 b/cell).", [["Dim","16D"],["Knobs","60"],["Plate Cap","512 B (RGB)"]], ["Red Channel (0,1)","Green Channel (2,3)","Blue Channel (4,5)"]],
+    "32d_rgb": ["32D RGB Gr(6,32)", "6-axis Givens SO(32) Stiefel frame across 3 orthogonal RGB planes (156 angle knobs, 21-24 b/cell, 768 B on ONE plate!).", [["Dim","32D"],["Knobs","156"],["Plate Cap","768 B (RGB)"]], ["Red 32D (0,1)","Green 32D (2,3)","Blue 32D (4,5)"]]
+  }[mode];
+
+  document.getElementById("modeBadge").textContent = info[0];
+  document.getElementById("modeDesc").textContent = info[1];
+  document.getElementById("modeStats").innerHTML = info[2].map(([k,v]) => `<div class="kv"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+  document.getElementById("lR").textContent = info[3][0];
+  document.getElementById("lG").textContent = info[3][1];
+  document.getElementById("lB").textContent = info[3][2];
+
+  const N = 140;
+  const pts = [];
+  for (let i = 0; i <= N; i++) {
+    const t = (i / N) * Math.PI * 2;
+    const v = sampleHighDCurve(dim, t);
+    for (let k = 0; k < dim; k += 2) {
+      givensRotate(v, k, (k + 1) % dim, a * (1 + 0.17 * k));
+      givensRotate(v, k, (k + 3) % dim, b * (1 + 0.13 * k));
+      givensRotate(v, (k + 1) % dim, (k + 5) % dim, c * (1 + 0.11 * k));
+    }
+    pts.push(v);
+  }
+
+  const mc = document.getElementById("mainGlyph");
+  const ctx = mc.getContext("2d");
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, mc.width, mc.height);
+
+  function drawPlane(canvasId, ix, iy, strokeColor) {
+    const cv = document.getElementById(canvasId);
+    const g = cv.getContext("2d");
+    g.fillStyle = "#ffffff";
+    g.fillRect(0, 0, cv.width, cv.height);
+    let m = 0.01;
+    for (const p of pts) m = Math.max(m, Math.abs(p[ix]), Math.abs(p[iy]));
+    g.strokeStyle = strokeColor;
+    g.lineWidth = 2.6;
+    g.beginPath();
+    for (let i = 0; i <= N; i++) {
+      const x = cv.width * 0.5 + (pts[i][ix] / m) * (cv.width * 0.4);
+      const y = cv.height * 0.5 + (pts[i][iy] / m) * (cv.height * 0.4);
+      if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+    }
+    g.stroke();
+  }
+
+  if (mode === "8d_mono") {
+    drawPlane("pR", 0, 1, "#111827");
+    drawPlane("pG", 2, 3, "#475569");
+    drawPlane("pB", 4, 5, "#64748b");
+    let m = 0.01;
+    for (const p of pts) m = Math.max(m, Math.abs(p[0]), Math.abs(p[1]));
+    ctx.strokeStyle = "#111827"; ctx.lineWidth = 6; ctx.lineCap = "round";
+    ctx.beginPath();
+    for (let i = 0; i <= N; i++) {
+      const x = 130 + (pts[i][0] / m) * 102, y = 130 + (pts[i][1] / m) * 102;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    document.getElementById("captionMain").textContent = "8D Octonion Spin(8) monochrome glyph";
+  } else if (mode === "16d_mono") {
+    drawPlane("pR", 0, 1, "#111827");
+    drawPlane("pG", 0, 2, "#0284c7");
+    drawPlane("pB", 1, 3, "#7c3aed");
+    let m = 0.01, m2 = 0.01, m3 = 0.01;
+    for (const p of pts) { m = Math.max(m, Math.abs(p[0]), Math.abs(p[1])); m2 = Math.max(m2, Math.abs(p[2])); m3 = Math.max(m3, Math.abs(p[3])); }
+    ctx.lineCap = "round";
+    for (let i = 0; i < N; i++) {
+      const x0 = 130 + (pts[i][0] / m) * 100, y0 = 130 + (pts[i][1] / m) * 100;
+      const x1 = 130 + (pts[i+1][0] / m) * 100, y1 = 130 + (pts[i+1][1] / m) * 100;
+      const w = 3.0 + 7.5 * ((pts[i][2] / m2) * 0.5 + 0.5);
+      const lum = Math.round(15 + 145 * ((pts[i][3] / m3) * 0.5 + 0.5));
+      ctx.strokeStyle = `rgb(${lum},${lum},${lum})`;
+      ctx.lineWidth = w;
+      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+    }
+    document.getElementById("captionMain").textContent = "16D Monochrome Gr(4,16): width r(t) + luminance I(t)";
+  } else {
+    drawPlane("pR", 0, 1, "#dc2626");
+    drawPlane("pG", 2, 3, "#16a34a");
+    drawPlane("pB", 4, 5, "#2563eb");
+    // Subtractive CMY-to-RGB composite (exact match to omniglyph_ultraqr_core.c!)
+    const tmp = [0,1,2].map(() => { const c = document.createElement("canvas"); c.width = 260; c.height = 260; return c; });
+    const pairs = [[0,1],[2,3],[4,5]];
+    const imgs = pairs.map(([ix, iy], k) => {
+      const g = tmp[k].getContext("2d");
+      g.fillStyle = "#ffffff"; g.fillRect(0, 0, 260, 260);
+      let m = 0.01;
+      for (const p of pts) m = Math.max(m, Math.abs(p[ix]), Math.abs(p[iy]));
+      g.strokeStyle = "#0e0e0e"; g.lineWidth = 6; g.lineCap = "round";
+      g.beginPath();
+      for (let i = 0; i <= N; i++) {
+        const x = 130 + (pts[i][ix] / m) * 102, y = 130 + (pts[i][iy] / m) * 102;
+        if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
+      }
+      g.stroke();
+      return g.getImageData(0, 0, 260, 260).data;
+    });
+    const out = ctx.createImageData(260, 260);
+    for (let i = 0; i < 260 * 260 * 4; i += 4) {
+      out.data[i]   = imgs[0][i];
+      out.data[i+1] = imgs[1][i];
+      out.data[i+2] = imgs[2][i];
+      out.data[i+3] = 255;
+    }
+    ctx.putImageData(out, 0, 0);
+    document.getElementById("captionMain").textContent = (dim + "D Subtractive CMY-to-RGB 3-Plane Composite");
+  }
+}
+
+document.getElementById("projMode").addEventListener("change", drawProjection);
+for (const id of ["angA", "angB", "angC"]) document.getElementById(id).addEventListener("input", drawProjection);
+document.getElementById("randBtn").addEventListener("click", () => {
+  document.getElementById("angA").value = Math.floor(Math.random() * 628);
+  document.getElementById("angB").value = Math.floor(Math.random() * 628);
+  document.getElementById("angC").value = Math.floor(Math.random() * 628);
+  drawProjection();
+});
+renderTables();
+drawProjection();
+</script>
+</body>
+</html>

@@ -1,0 +1,486 @@
+{
+  "version": "wave-c-phase0-probe",
+  "benchmarks": [
+    {
+      "M": 64,
+      "bits_per_symbol": 6,
+      "spin4_frame_ortho_max_err": 4.440892098500626e-16,
+      "3D_S2": {
+        "condition": "3D_S2",
+        "M": 64,
+        "trials": 50,
+        "min_chamfer_all": 0.141,
+        "p05_chamfer_all": 0.1439,
+        "mean_nn_chamfer_all": 0.1642,
+        "min_chamfer_halfbank": 0.1433,
+        "p05_chamfer_halfbank": 0.1543,
+        "min_antipodal_chamfer": 0.1431,
+        "mean_antipodal_chamfer": 0.2674,
+        "optical_32x32_zncc": {
+          "full_M_clean": {
+            "min_margin": 0.0962,
+            "p05_margin": 0.1205,
+            "mean_margin": 0.1781,
+            "acc_pct": 100.0
+          },
+          "full_M_blur15": {
+            "min_margin": 0.053,
+            "p05_margin": 0.0675,
+            "mean_margin": 0.1056,
+            "acc_pct": 100.0
+          },
+          "full_M_blur25": {
+            "min_margin": 0.006,
+            "p05_margin": 0.0189,
+            "mean_margin": 0.0507,
+            "acc_pct": 100.0
+          },
+          "half_bank_clean": {
+            "min_margin": 0.1161,
+            "p05_margin": 0.1219,
+            "mean_margin": 0.2089,
+            "acc_pct": 100.0
+          },
+          "half_bank_blur15": {
+            "min_margin": 0.058,
+            "p05_margin": 0.0713,
+            "mean_margin": 0.1324,
+            "acc_pct": 100.0
+          },
+          "half_bank_blur25": {
+            "min_margin": 0.0131,
+            "p05_margin": 0.0263,
+            "mean_margin": 0.0713,
+            "acc_pct": 100.0
+          }
+        }
+      },
+      "NC_FlatW_Gr24": {
+        "condition": "NC_FlatW_Gr24",
+        "M": 64,
+        "trials": 50,
+        "min_chamfer_all": 0.0392,
+        "p05_chamfer_all": 0.0942,
+        "mean_nn_chamfer_all": 0.1372,
+        "min_chamfer_halfbank": 0.0392,
+        "p05_chamfer_halfbank": 0.1099,
+        "min_antipodal_chamfer": 0.1019,
+        "mean_antipodal_chamfer": 0.3035,
+        "optical_32x32_zncc": {
+          "full_M_clean": {
+            "min_margin": 0.0101,
+            "p05_margin": 0.0595,
+            "mean_margin": 0.1519,
+            "acc_pct": 100.0
+          },
+          "full_M_blur15": {
+            "min_margin": 0.0002,
+            "p05_margin": 0.0301,
+            "mean_margin": 0.0955,
+            "acc_pct": 100.0
+          },
+          "full_M_blur25": {
+            "min_margin": -0.016,
+            "p05_margin": -0.0069,
+            "mean_margin": 0.0515,
+            "acc_pct": 92.19
+          },
+          "half_bank_clean": {
+            "min_margin": 0.0101,
+            "p05_margin": 0.062,
+            "mean_margin": 0.2251,
+            "acc_pct": 100.0
+          },
+          "half_bank_blur15": {
+            "min_margin": 0.0002,
+            "p05_margin": 0.0352,
+            "mean_margin": 0.1558,
+            "acc_pct": 100.0
+          },
+          "half_bank_blur25": {
+            "min_margin": -0.016,
+            "p05_margin": 0.0042,
+            "mean_margin": 0.0945,
+            "acc_pct": 95.31
+          }
+        }
+      },
+      "4D_Gr24_Clifford": {
+        "condition": "4D_Gr24_Clifford",
+        "M": 64,
+        "trials": 50,
+        "min_chamfer_all": 0.1737,
+        "p05_chamfer_all": 0.1777,
+        "mean_nn_chamfer_all": 0.2038,
+        "min_chamfer_halfbank": 0.1772,
+        "p05_chamfer_halfbank": 0.1809,
+        "min_antipodal_chamfer": 0.1269,
+        "mean_antipodal_chamfer": 0.2853,
+        "optical_32x32_zncc": {
+          "full_M_clean": {
+            "min_margin": 0.1686,
+            "p05_margin": 0.2036,
+            "mean_margin": 0.3148,
+            "acc_pct": 100.0
+          },
+          "full_M_blur15": {
+            "min_margin": 0.0735,
+            "p05_margin": 0.1301,
+            "mean_margin": 0.2212,
+            "acc_pct": 100.0
+          },
+          "full_M_blur25": {
+            "min_margin": 0.0001,
+            "p05_margin": 0.0561,
+            "mean_margin": 0.127,
+            "acc_pct": 100.0
+          },
+          "half_bank_clean": {
+            "min_margin": 0.1686,
+            "p05_margin": 0.2448,
+            "mean_margin": 0.3453,
+            "acc_pct": 100.0
+          },
+          "half_bank_blur15": {
+            "min_margin": 0.0735,
+            "p05_margin": 0.1577,
+            "mean_margin": 0.2479,
+            "acc_pct": 100.0
+          },
+          "half_bank_blur25": {
+            "min_margin": 0.0001,
+            "p05_margin": 0.0763,
+            "mean_margin": 0.1486,
+            "acc_pct": 100.0
+          }
+        }
+      },
+      "delta_4d_vs_3d_pct": {
+        "min_chamfer_all": 23.19,
+        "p05_chamfer_all": 23.49,
+        "min_chamfer_halfbank": 23.66
+      }
+    },
+    {
+      "M": 256,
+      "bits_per_symbol": 8,
+      "spin4_frame_ortho_max_err": 6.661338147750939e-16,
+      "3D_S2": {
+        "condition": "3D_S2",
+        "M": 256,
+        "trials": 30,
+        "min_chamfer_all": 0.0741,
+        "p05_chamfer_all": 0.0808,
+        "mean_nn_chamfer_all": 0.1124,
+        "min_chamfer_halfbank": 0.08,
+        "p05_chamfer_halfbank": 0.0877,
+        "min_antipodal_chamfer": 0.1429,
+        "mean_antipodal_chamfer": 0.2859,
+        "optical_32x32_zncc": {
+          "full_M_clean": {
+            "min_margin": 0.0379,
+            "p05_margin": 0.0487,
+            "mean_margin": 0.0929,
+            "acc_pct": 100.0
+          },
+          "full_M_blur15": {
+            "min_margin": 0.0164,
+            "p05_margin": 0.021,
+            "mean_margin": 0.0512,
+            "acc_pct": 100.0
+          },
+          "full_M_blur25": {
+            "min_margin": -0.0116,
+            "p05_margin": -0.0007,
+            "mean_margin": 0.0203,
+            "acc_pct": 93.36
+          },
+          "half_bank_clean": {
+            "min_margin": 0.0489,
+            "p05_margin": 0.0669,
+            "mean_margin": 0.128,
+            "acc_pct": 100.0
+          },
+          "half_bank_blur15": {
+            "min_margin": 0.0215,
+            "p05_margin": 0.0315,
+            "mean_margin": 0.075,
+            "acc_pct": 100.0
+          },
+          "half_bank_blur25": {
+            "min_margin": -0.0032,
+            "p05_margin": 0.0079,
+            "mean_margin": 0.0357,
+            "acc_pct": 98.83
+          }
+        }
+      },
+      "NC_FlatW_Gr24": {
+        "condition": "NC_FlatW_Gr24",
+        "M": 256,
+        "trials": 30,
+        "min_chamfer_all": 0.0608,
+        "p05_chamfer_all": 0.0781,
+        "mean_nn_chamfer_all": 0.1389,
+        "min_chamfer_halfbank": 0.0736,
+        "p05_chamfer_halfbank": 0.0959,
+        "min_antipodal_chamfer": 0.1192,
+        "mean_antipodal_chamfer": 0.3247,
+        "optical_32x32_zncc": {
+          "full_M_clean": {
+            "min_margin": 0.0266,
+            "p05_margin": 0.0424,
+            "mean_margin": 0.1347,
+            "acc_pct": 100.0
+          },
+          "full_M_blur15": {
+            "min_margin": 0.0067,
+            "p05_margin": 0.0204,
+            "mean_margin": 0.0806,
+            "acc_pct": 100.0
+          },
+          "full_M_blur25": {
+            "min_margin": -0.0078,
+            "p05_margin": 0.003,
+            "mean_margin": 0.0397,
+            "acc_pct": 96.09
+          },
+          "half_bank_clean": {
+            "min_margin": 0.0372,
+            "p05_margin": 0.0538,
+            "mean_margin": 0.1678,
+            "acc_pct": 100.0
+          },
+          "half_bank_blur15": {
+            "min_margin": 0.0176,
+            "p05_margin": 0.0264,
+            "mean_margin": 0.1048,
+            "acc_pct": 100.0
+          },
+          "half_bank_blur25": {
+            "min_margin": -0.0078,
+            "p05_margin": 0.0089,
+            "mean_margin": 0.0545,
+            "acc_pct": 98.05
+          }
+        }
+      },
+      "4D_Gr24_Clifford": {
+        "condition": "4D_Gr24_Clifford",
+        "M": 256,
+        "trials": 30,
+        "min_chamfer_all": 0.1394,
+        "p05_chamfer_all": 0.1448,
+        "mean_nn_chamfer_all": 0.1741,
+        "min_chamfer_halfbank": 0.1442,
+        "p05_chamfer_halfbank": 0.1541,
+        "min_antipodal_chamfer": 0.1473,
+        "mean_antipodal_chamfer": 0.2821,
+        "optical_32x32_zncc": {
+          "full_M_clean": {
+            "min_margin": 0.0509,
+            "p05_margin": 0.0702,
+            "mean_margin": 0.172,
+            "acc_pct": 100.0
+          },
+          "full_M_blur15": {
+            "min_margin": 0.0156,
+            "p05_margin": 0.0356,
+            "mean_margin": 0.1055,
+            "acc_pct": 100.0
+          },
+          "full_M_blur25": {
+            "min_margin": -0.0083,
+            "p05_margin": 0.0031,
+            "mean_margin": 0.0497,
+            "acc_pct": 95.7
+          },
+          "half_bank_clean": {
+            "min_margin": 0.0598,
+            "p05_margin": 0.0972,
+            "mean_margin": 0.2021,
+            "acc_pct": 100.0
+          },
+          "half_bank_blur15": {
+            "min_margin": 0.0291,
+            "p05_margin": 0.0516,
+            "mean_margin": 0.128,
+            "acc_pct": 100.0
+          },
+          "half_bank_blur25": {
+            "min_margin": -0.0067,
+            "p05_margin": 0.0104,
+            "mean_margin": 0.0647,
+            "acc_pct": 98.05
+          }
+        }
+      },
+      "delta_4d_vs_3d_pct": {
+        "min_chamfer_all": 88.12,
+        "p05_chamfer_all": 79.21,
+        "min_chamfer_halfbank": 80.25
+      }
+    },
+    {
+      "M": 1024,
+      "bits_per_symbol": 10,
+      "spin4_frame_ortho_max_err": 6.661338147750939e-16,
+      "3D_S2": {
+        "condition": "3D_S2",
+        "M": 1024,
+        "trials": 12,
+        "min_chamfer_all": 0.0474,
+        "p05_chamfer_all": 0.0523,
+        "mean_nn_chamfer_all": 0.0678,
+        "min_chamfer_halfbank": 0.0489,
+        "p05_chamfer_halfbank": 0.0549,
+        "min_antipodal_chamfer": 0.1894,
+        "mean_antipodal_chamfer": 0.2821,
+        "optical_32x32_zncc": {
+          "full_M_clean": {
+            "min_margin": 0.0043,
+            "p05_margin": 0.0096,
+            "mean_margin": 0.0335,
+            "acc_pct": 100.0
+          },
+          "full_M_blur15": {
+            "min_margin": -0.0032,
+            "p05_margin": 0.0009,
+            "mean_margin": 0.0149,
+            "acc_pct": 96.58
+          },
+          "full_M_blur25": {
+            "min_margin": -0.0331,
+            "p05_margin": -0.018,
+            "mean_margin": -0.0004,
+            "acc_pct": 46.68
+          },
+          "half_bank_clean": {
+            "min_margin": 0.0043,
+            "p05_margin": 0.0136,
+            "mean_margin": 0.0441,
+            "acc_pct": 100.0
+          },
+          "half_bank_blur15": {
+            "min_margin": -0.0027,
+            "p05_margin": 0.0031,
+            "mean_margin": 0.0216,
+            "acc_pct": 99.41
+          },
+          "half_bank_blur25": {
+            "min_margin": -0.0275,
+            "p05_margin": -0.0167,
+            "mean_margin": 0.0043,
+            "acc_pct": 59.47
+          }
+        }
+      },
+      "NC_FlatW_Gr24": {
+        "condition": "NC_FlatW_Gr24",
+        "M": 1024,
+        "trials": 12,
+        "min_chamfer_all": 0.0471,
+        "p05_chamfer_all": 0.0582,
+        "mean_nn_chamfer_all": 0.1196,
+        "min_chamfer_halfbank": 0.0471,
+        "p05_chamfer_halfbank": 0.0634,
+        "min_antipodal_chamfer": 0.1469,
+        "mean_antipodal_chamfer": 0.3246,
+        "optical_32x32_zncc": {
+          "full_M_clean": {
+            "min_margin": 0.0063,
+            "p05_margin": 0.0222,
+            "mean_margin": 0.092,
+            "acc_pct": 100.0
+          },
+          "full_M_blur15": {
+            "min_margin": 0.0002,
+            "p05_margin": 0.0088,
+            "mean_margin": 0.0532,
+            "acc_pct": 100.0
+          },
+          "full_M_blur25": {
+            "min_margin": -0.0309,
+            "p05_margin": -0.0112,
+            "mean_margin": 0.0219,
+            "acc_pct": 81.74
+          },
+          "half_bank_clean": {
+            "min_margin": 0.0092,
+            "p05_margin": 0.0271,
+            "mean_margin": 0.1133,
+            "acc_pct": 100.0
+          },
+          "half_bank_blur15": {
+            "min_margin": 0.0002,
+            "p05_margin": 0.012,
+            "mean_margin": 0.0684,
+            "acc_pct": 100.0
+          },
+          "half_bank_blur25": {
+            "min_margin": -0.0309,
+            "p05_margin": -0.0087,
+            "mean_margin": 0.0314,
+            "acc_pct": 87.21
+          }
+        }
+      },
+      "4D_Gr24_Clifford": {
+        "condition": "4D_Gr24_Clifford",
+        "M": 1024,
+        "trials": 12,
+        "min_chamfer_all": 0.111,
+        "p05_chamfer_all": 0.1422,
+        "mean_nn_chamfer_all": 0.1697,
+        "min_chamfer_halfbank": 0.1306,
+        "p05_chamfer_halfbank": 0.1463,
+        "min_antipodal_chamfer": 0.1816,
+        "mean_antipodal_chamfer": 0.3083,
+        "optical_32x32_zncc": {
+          "full_M_clean": {
+            "min_margin": 0.0463,
+            "p05_margin": 0.0875,
+            "mean_margin": 0.164,
+            "acc_pct": 100.0
+          },
+          "full_M_blur15": {
+            "min_margin": 0.0222,
+            "p05_margin": 0.0445,
+            "mean_margin": 0.099,
+            "acc_pct": 100.0
+          },
+          "full_M_blur25": {
+            "min_margin": -0.0228,
+            "p05_margin": 0.0051,
+            "mean_margin": 0.0416,
+            "acc_pct": 97.17
+          },
+          "half_bank_clean": {
+            "min_margin": 0.0463,
+            "p05_margin": 0.1026,
+            "mean_margin": 0.1869,
+            "acc_pct": 100.0
+          },
+          "half_bank_blur15": {
+            "min_margin": 0.0271,
+            "p05_margin": 0.0566,
+            "mean_margin": 0.1157,
+            "acc_pct": 100.0
+          },
+          "half_bank_blur25": {
+            "min_margin": -0.0228,
+            "p05_margin": 0.0133,
+            "mean_margin": 0.0523,
+            "acc_pct": 99.32
+          }
+        }
+      },
+      "delta_4d_vs_3d_pct": {
+        "min_chamfer_all": 134.18,
+        "p05_chamfer_all": 171.89,
+        "min_chamfer_halfbank": 167.08
+      }
+    }
+  ],
+  "wall_seconds": 199.685
+}

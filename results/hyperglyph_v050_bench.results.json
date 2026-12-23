@@ -1,0 +1,141 @@
+{
+  "version": "hologlyph-v0.5.0-bench",
+  "elapsed_sec": 5.46,
+  "flat_16x16_breaker_100": {
+    "plates_tested": 100,
+    "plates_recovered_exact": 100,
+    "breaker_defeats": 0,
+    "total_rs_shards_healed": 200,
+    "max_tilt_recovered_deg": 24.77,
+    "median_decode_ms": 14.961,
+    "failures_sample": []
+  },
+  "curved_16x16_spline_25": {
+    "curved_plates_tested": 25,
+    "curved_plates_recovered_exact": 25,
+    "coons_spline_triggered": 25,
+    "breaker_defeats": 0,
+    "max_bow_px_recovered": 11.19,
+    "failures_sample": []
+  },
+  "collinear_nc_10": {
+    "collinear_nc_tested": 10,
+    "collinear_nc_rejected": 10
+  },
+  "head_to_head_180b": {
+    "superqr_single_plate_180b": {
+      "label": "HyperGlyph-256 Super-QR 20x20 (Single-Plate 180 B)",
+      "mode_id": 2,
+      "plates_needed_for_180b": 1,
+      "payload_bytes_per_plate": 180,
+      "clean_decode_ok": 1,
+      "blur_sigma_cutoff_px": 1.5,
+      "perspective_tilt_cutoff_deg": 30.0,
+      "curved_surface_10px_ok": 1,
+      "curved_coons_spline_active": 1,
+      "occlusion_25pct_4shard_ok": 1,
+      "native_decode_ms": 11.967,
+      "crypto_tamper_refusal_128b": 128
+    },
+    "superqr_dense_16x16_148b": {
+      "label": "HyperGlyph-256 Super-QR 16x16 (148 B)",
+      "mode_id": 1,
+      "plates_needed_for_180b": 2,
+      "payload_bytes_per_plate": 148,
+      "clean_decode_ok": 1,
+      "blur_sigma_cutoff_px": 2.0,
+      "perspective_tilt_cutoff_deg": 30.0,
+      "curved_surface_10px_ok": 1,
+      "curved_coons_spline_active": 1,
+      "occlusion_25pct_4shard_ok": 1,
+      "native_decode_ms": 7.629,
+      "crypto_tamper_refusal_128b": 128
+    },
+    "hologlyph_longrange_8x8_16b": {
+      "label": "HoloGlyph-64 Long-Range 8x8 (16 B)",
+      "mode_id": 0,
+      "plates_needed_for_180b": 12,
+      "payload_bytes_per_plate": 16,
+      "clean_decode_ok": 1,
+      "blur_sigma_cutoff_px": 4.0,
+      "perspective_tilt_cutoff_deg": 30.0,
+      "curved_surface_10px_ok": 1,
+      "curved_coons_spline_active": 1,
+      "occlusion_25pct_4shard_ok": 1,
+      "native_decode_ms": 3.344,
+      "crypto_tamper_refusal_128b": 128
+    },
+    "iso18004_qr_180b": [
+      {
+        "label": "ISO/IEC 18004 QR V11 EC-H (Single-Plate 180 B)",
+        "version": 11,
+        "ec_level": "H",
+        "modules_per_side": 69,
+        "px_per_module_at_512": 7.42,
+        "clean_decode_ok": 1,
+        "blur_sigma_cutoff_px": 2.0,
+        "perspective_tilt_cutoff_deg": 30.0,
+        "curved_surface_10px_ok": 0,
+        "occlusion_25pct_ok": 0,
+        "decode_ms": 14.682,
+        "crypto_tamper_refusal_128b": 0
+      },
+      {
+        "label": "ISO/IEC 18004 QR V8 EC-M (Single-Plate 180 B)",
+        "version": 8,
+        "ec_level": "M",
+        "modules_per_side": 57,
+        "px_per_module_at_512": 8.98,
+        "clean_decode_ok": 1,
+        "blur_sigma_cutoff_px": 3.5,
+        "perspective_tilt_cutoff_deg": 30.0,
+        "curved_surface_10px_ok": 0,
+        "occlusion_25pct_ok": 0,
+        "decode_ms": 13.609,
+        "crypto_tamper_refusal_128b": 0
+      }
+    ],
+    "wasm_runtime": {
+      "wasm_bytes": 192813,
+      "wasm_imports": 0,
+      "passed": 1,
+      "mode8_clean_ok": 1,
+      "mode16_clean_ok": 1,
+      "mode16_rot90_ok": 1,
+      "mode16_occlude4_ok": 1,
+      "mode16_curved_ok": 1,
+      "mode20_180b_ok": 1,
+      "collinear_rejected": 1,
+      "tamper_caught": 128,
+      "tamper_tested": 128,
+      "ocp_conflicts_total": 0,
+      "pbit_slab_bytes": 237600,
+      "grp1_form_valid": 1,
+      "parity_checksum64": "0xf8788d4893ae5cee",
+      "selfcheck_ms": 90.255,
+      "mode16_encode_ms": 0.441,
+      "mode16_decode_ms": 11.943,
+      "mode20_180b_encode_ms": 0.439,
+      "mode20_180b_decode_ms": 24.466,
+      "roundtrip_ok": 1
+    },
+    "obstruction_theorem_1_csprng_1024b": {
+      "raw_bytes": 1024,
+      "zlib_level9_ratio": 1.0107,
+      "impossible_compression_detected": 0,
+      "rs16_12_5_honest_expansion_ratio": 1.3333
+    }
+  },
+  "gates": {
+    "flat_100_zero_breaker_defeats": true,
+    "curved_25_zero_breaker_defeats": true,
+    "curved_coons_spline_used": true,
+    "collinear_10_of_10_rejected": true,
+    "single_plate_180b_clean_ok": true,
+    "single_plate_180b_occ25_ok": true,
+    "single_plate_180b_curved10_ok": true,
+    "wasm_0_imports_passed": true,
+    "obstruction_thm1_csprng_honest": true
+  },
+  "all_gates_pass": true
+}

@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "if you use hologlyph, please cite this repository."
+title: "hologlyph"
+version: 0.6.0
+date-released: 2026-12-22
+authors:
+  - alias: "lmtlssss"
+repository-code: "https://git.colony.technology/hologlyph"
+license: MIT

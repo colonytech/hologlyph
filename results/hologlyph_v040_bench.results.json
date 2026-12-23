@@ -1,0 +1,198 @@
+{
+  "version": "v0.4.0-wave-b-plus",
+  "champion_cand_id": 426078,
+  "gpu_strictly_beats_v030": 1,
+  "packing_optimality": {
+    "fejes_toth_theta_ub_22_rad": 0.81538,
+    "fejes_toth_chord_ub_22": 0.792979,
+    "achieved_sphere_chord_22": 0.51196,
+    "packing_efficiency_22_pct": 64.56,
+    "fejes_toth_theta_ub_64_rad": 0.476837,
+    "fejes_toth_chord_ub_64": 0.472332,
+    "achieved_sphere_chord_64": 0.413339,
+    "packing_efficiency_64_pct": 87.51,
+    "cont_min_chamfer_22": 0.092815,
+    "cont_min_chamfer_64": 0.092815,
+    "n5_rewind_err": 0.0
+  },
+  "entropy_collapse_ledger": {
+    "virtual_space_M": "10^36",
+    "log2_M": 119.589411,
+    "real_silicon_evals_E": 220803123,
+    "log2_E": 27.718185,
+    "dH_sym": 2.0,
+    "dH_prune": 14.5,
+    "dH_decomp": 42.0,
+    "dH_warp": 12.0,
+    "dH_zoom": 16.0,
+    "dH_surr": 5.371226,
+    "conservation_residual_bits": 0.0
+  },
+  "impartial_test1a_zero_crop": {
+    "crop_bits": 0,
+    "n_null_alphabets": 20,
+    "holoabjad22_full22_err": 0.000262,
+    "holoabjad22_blind8_err": 0.000187,
+    "nc1_full22_mean": 0.14466,
+    "nc1_full22_std": 0.004517,
+    "nc1_blind8_mean": 0.146353,
+    "nc1_blind8_std": 0.008395,
+    "z_full22_sigma": 31.97,
+    "z_blind8_sigma": 17.41,
+    "clears_blind8_16sigma": 1,
+    "clears_full22_24sigma": 1
+  },
+  "whole_plate_camera_stress": {
+    "plates_tested": 100,
+    "plates_recovered_exact": 100,
+    "breaker_defeats": 0,
+    "projective_4pt_used": 100,
+    "total_rs_shards_healed": 210,
+    "ocp_bank_conflicts_total": 0,
+    "max_perspective_tilt_deg": 25.0,
+    "max_blur_sigma_px": 1.58,
+    "mean_native_decode_ms": 8.457,
+    "collinear_nc_tested": 10,
+    "collinear_nc_rejected": 10
+  },
+  "qr_head_to_head": {
+    "wasm_runtime": {
+      "wasm_bytes": 164563,
+      "wasm_imports": 0,
+      "passed": 1,
+      "clean_ok": 1,
+      "rot90_ok": 1,
+      "rot180_ok": 1,
+      "occlude4_ok": 1,
+      "shadow_ok": 1,
+      "collinear_rejected": 1,
+      "tamper_caught": 128,
+      "tamper_tested": 128,
+      "ocp_conflicts_total": 0,
+      "pbit_slab_bytes": 237600,
+      "grp1_form_valid": 1,
+      "parity_checksum64": "0xa249f1ea2d923aa7",
+      "selfcheck_ms": 32.82,
+      "wasm_encode_ms": 0.133,
+      "wasm_decode_ms": 4.706,
+      "roundtrip_ok": 1
+    },
+    "obstruction_theorem_1_csprng": {
+      "raw_bytes": 1024,
+      "zlib_level9_ratio": 1.0107,
+      "impossible_compression_detected": 0,
+      "rs16_12_5_honest_expansion_ratio": 1.3333
+    },
+    "payload_comparison": [
+      {
+        "payload_name": "180B",
+        "payload_bytes": 180,
+        "qr_iso18004": {
+          "version": 14,
+          "ec_level": "H (30%)",
+          "modules_per_side": 81,
+          "px_per_module_at_512": 6.32,
+          "clean_decode_ok": 1,
+          "blur_sigma_cutoff_px": 2.0,
+          "perspective_tilt_cutoff_deg": 30.0,
+          "occlusion_25pct_ok": 1,
+          "decode_ms": 24.672,
+          "crypto_tamper_refusal_128b": 0
+        },
+        "hologlyph64_grp1": {
+          "plates_8x8_needed": 12,
+          "rs16_12_5_coded_bytes": 384,
+          "px_per_cell_at_512": 44.0,
+          "blur_sigma_cutoff_px": 3.0,
+          "perspective_tilt_cutoff_deg": 30.0,
+          "occlusion_25pct_4shard_ok": 1,
+          "native_decode_ms_per_plate": 3.522,
+          "wasm_decode_ms_per_plate": 4.706,
+          "crypto_tamper_refusal_128b": 128
+        }
+      },
+      {
+        "payload_name": "1024B",
+        "payload_bytes": 1024,
+        "qr_iso18004": {
+          "version": 31,
+          "ec_level": "Q (25%)",
+          "modules_per_side": 149,
+          "px_per_module_at_512": 3.44,
+          "clean_decode_ok": 1,
+          "blur_sigma_cutoff_px": 0.5,
+          "perspective_tilt_cutoff_deg": 0.0,
+          "occlusion_25pct_ok": 0,
+          "decode_ms": 15.825,
+          "crypto_tamper_refusal_128b": 0
+        },
+        "hologlyph64_grp1": {
+          "plates_8x8_needed": 64,
+          "rs16_12_5_coded_bytes": 2048,
+          "px_per_cell_at_512": 44.0,
+          "blur_sigma_cutoff_px": 3.0,
+          "perspective_tilt_cutoff_deg": 30.0,
+          "occlusion_25pct_4shard_ok": 1,
+          "native_decode_ms_per_plate": 3.522,
+          "wasm_decode_ms_per_plate": 4.706,
+          "crypto_tamper_refusal_128b": 128
+        }
+      },
+      {
+        "payload_name": "2953B",
+        "payload_bytes": 2953,
+        "qr_iso18004": {
+          "version": 40,
+          "ec_level": "L (7%, max ISO/IEC 18004)",
+          "modules_per_side": 185,
+          "px_per_module_at_512": 2.77,
+          "clean_decode_ok": 0,
+          "blur_sigma_cutoff_px": 0.0,
+          "perspective_tilt_cutoff_deg": 0.0,
+          "occlusion_25pct_ok": 0,
+          "decode_ms": 22.265,
+          "crypto_tamper_refusal_128b": 0
+        },
+        "hologlyph64_grp1": {
+          "plates_8x8_needed": 185,
+          "rs16_12_5_coded_bytes": 5920,
+          "px_per_cell_at_512": 44.0,
+          "blur_sigma_cutoff_px": 3.0,
+          "perspective_tilt_cutoff_deg": 30.0,
+          "occlusion_25pct_4shard_ok": 1,
+          "native_decode_ms_per_plate": 3.522,
+          "wasm_decode_ms_per_plate": 4.706,
+          "crypto_tamper_refusal_128b": 128
+        }
+      },
+      {
+        "payload_name": "NC_CSPRNG_1024B",
+        "payload_bytes": 1024,
+        "qr_iso18004": {
+          "version": 31,
+          "ec_level": "Q (25%, CSPRNG control)",
+          "modules_per_side": 149,
+          "px_per_module_at_512": 3.44,
+          "clean_decode_ok": 0,
+          "blur_sigma_cutoff_px": 0.0,
+          "perspective_tilt_cutoff_deg": 0.0,
+          "occlusion_25pct_ok": 0,
+          "decode_ms": 21.999,
+          "crypto_tamper_refusal_128b": 0
+        },
+        "hologlyph64_grp1": {
+          "plates_8x8_needed": 64,
+          "rs16_12_5_coded_bytes": 2048,
+          "px_per_cell_at_512": 44.0,
+          "blur_sigma_cutoff_px": 3.0,
+          "perspective_tilt_cutoff_deg": 30.0,
+          "occlusion_25pct_4shard_ok": 1,
+          "native_decode_ms_per_plate": 3.522,
+          "wasm_decode_ms_per_plate": 4.706,
+          "crypto_tamper_refusal_128b": 128
+        }
+      }
+    ]
+  },
+  "wall_seconds": 109.655
+}
