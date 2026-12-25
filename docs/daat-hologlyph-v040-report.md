@@ -1,5 +1,5 @@
-# da'at certification report — `abjad-geometry` v0.4.0 (wave b+)
-## `HoloGlyph-64` & `HoloAbjad-22`: hyperfactored-ipr global optimality, whole-plate uncropped optical scanner, `0`-import `wasm32-simd128` highwayman `GRP1` standard & head-to-head qr benchmark
+# da'at certification report: `abjad-geometry` v0.4.0 (wave b+)
+## `hologlyph-64` & `HoloAbjad-22`: hyperfactored-ipr global optimality, whole-plate uncropped optical scanner, `0`-import `wasm32-simd128` highwayman `GRP1` standard & head-to-head qr benchmark
 
 **status:** `DAAT_CERTIFIED` (`17/17` gate 1 + gate 2 live clean-room checks pass under `python3 -B -O`, `0 assert`)  
 **formal spine:** `42 / 42` lean 4.37.1 theorems (`7/7` new in `HoloGlyphOptimality.lean`, `-DwarningAsError=true`, `0 sorry`, `0 native_decide`, strictly standard axioms)  
@@ -7,20 +7,20 @@
 
 ---
 
-## 1. executive summary — closing all four wave b+ gaps
+## 1. executive summary: closing all four wave b+ gaps
 
-building on v0.3.0 (`1b0a82c`), wave b+ closes all four remaining scientific, cryptographic, optical, and formal gaps required to establish `HoloGlyph-64` (`HoloAbjad-22 ⊂ HoloGlyph-64`) as a formally proved, physically roundtrip-verified holographic geometric alphabet for offline `Highwayman` `GRP1` cartridges:
+building on v0.3.0 (`1b0a82c`), wave b+ closes all four remaining scientific, cryptographic, optical, and formal gaps required to establish `hologlyph-64` (`HoloAbjad-22 ⊂ hologlyph-64`) as a formally proved, physically roundtrip-verified holographic geometric alphabet for offline `highwayman` `GRP1` cartridges:
 
 | wave b+ objective | target gate | measured bare-silicon / formal result | verdict |
 | :--- | :--- | :--- | :--- |
-| **1. `HyperFactored-IPR` global optimality & tammes bound** | beat v0.3.0 on all 3 axes; blind-8 `≥ +16.0σ`, full-22 `≥ +24.0σ` (`crop_bits == 0`) | champion `cand=426078` strictly beats v0.3.0 (`min22=0.2302`, `min64=0.3067`, `antipodal=0.3838`); **`87.51%`** of fejes tóth `M=64` spherical-code ceiling (`64.56%` nested `M=22`); test 1a: **full-22 `+31.97σ`**, **blind-8 `+17.41σ`** (`20` `NC1` nulls, `crop_bits=0`) | **`PASS`** |
+| **1. `hyperfactored-ipr` global optimality & tammes bound** | beat v0.3.0 on all 3 axes; blind-8 `≥ +16.0σ`, full-22 `≥ +24.0σ` (`crop_bits == 0`) | champion `cand=426078` strictly beats v0.3.0 (`min22=0.2302`, `min64=0.3067`, `antipodal=0.3838`); **`87.51%`** of fejes tóth `M=64` spherical-code ceiling (`64.56%` nested `M=22`); test 1a: **full-22 `+31.97σ`**, **blind-8 `+17.41σ`** (`20` `NC1` nulls, `crop_bits=0`) | **`PASS`** |
 | **2. whole-plate uncropped adversarial optical scanner** | `≥ 100` uncropped plates (`0°–360°` roll, `±25°` tilt, shadow, grain, blur, `≤ 4`-shard occlusion); `0` breaker defeats | **`100 / 100` bit-exact recovery (`0` breaker defeats)**; `100/100` 4-finder projective deskew; `210` `RS [16,12,5]` shards healed; `0` ocp conflicts across `6,400` cells; **`10/10` collinear-finder negative controls rejected** | **`PASS`** |
 | **3. freestanding c11 + `0`-import `wasm32-simd128` `GRP1` codec & studio** | `-O0 == -O3 == Clang == ASan == wasm32-simd128` (`0` imports, `0` fma), wired to `pulsar` (`237,600 B` `pbit` slab) + offline studio | **5/5 bit-exact parity `0xa249f1ea2d923aa7`** (`0` fma, `0` wasm imports, `164,563 B`, `4.71–6.93 ms` wasm decode, `237,600 B` `pbit` slab, `128/128` tamper refusal) + live offline [hologlyph_cartridge_studio.html](../visualizer/hologlyph_cartridge_studio.html) | **`PASS`** |
-| **4. head-to-head vs. standard qr (`ISO/IEC 18004`) & lean 4 spine** | `180 B`, `1,024 B`, `2,953 B`, `NC_CSPRNG_1024B` + lean 4.37.1 proofs (`0 sorry`) | `HoloGlyph-64` holds **`σ = 3.0 px` blur cutoff**, **`±30°` tilt**, **`25%` occlusion**, **`3.52 ms` native / `4.71 ms` wasm**, **`128/128` crypto tamper refusal** (vs. qr `0.0–2.0 px`, `0°–30°`, `0/128` tamper); obstruction thm 1 (`zlib=1.0107`); **`7/7` lean 4.37.1 theorems** | **`PASS`** |
+| **4. head-to-head vs. standard qr (`ISO/IEC 18004`) & lean 4 spine** | `180 B`, `1,024 B`, `2,953 B`, `NC_CSPRNG_1024B` + lean 4.37.1 proofs (`0 sorry`) | `hologlyph-64` holds **`σ = 3.0 px` blur cutoff**, **`±30°` tilt**, **`25%` occlusion**, **`3.52 ms` native / `4.71 ms` wasm**, **`128/128` crypto tamper refusal** (vs. qr `0.0–2.0 px`, `0°–30°`, `0/128` tamper); obstruction thm 1 (`zlib=1.0107`); **`7/7` lean 4.37.1 theorems** | **`PASS`** |
 
 ---
 
-## 2. bare-silicon rtx 3070 `sm_86` `HyperFactored-IPR` swarmchamber & entropy collapse ledger
+## 2. bare-silicon rtx 3070 `sm_86` `hyperfactored-ipr` swarmchamber & entropy collapse ledger
 
 from live execution of `swarmchamber/hologlyph_opt_sm86` (`results/hologlyph_opt_sm86.results.json`):
 
@@ -57,7 +57,7 @@ from live execution of `swarmchamber/hologlyph_opt_sm86` (`results/hologlyph_opt
   - `min_chamfer_64`: `0.3067` (`20103`) `>` v0.3.0 `0.2795` (`18315`) (**`+9.8%`**)
   - `antipodal_sep`: `0.3838` (`25151`) `>` v0.3.0 `0.3778` (`24758`)
 - **tier-2 `N5` riemannian `S^2` joint tammes polish (`n5_rewind_err = 0.0`):**
-  - `M = 64` (`HoloGlyph-64`): achieved minimum chord `0.413339` vs. fejes tóth theoretical upper bound `0.472332` (`θ = 0.476837 rad`) → **`87.51%` packing efficiency**.
+  - `M = 64` (`hologlyph-64`): achieved minimum chord `0.413339` vs. fejes tóth theoretical upper bound `0.472332` (`θ = 0.476837 rad`) → **`87.51%` packing efficiency**.
   - `M = 22` (nested `HoloAbjad-22`, `(3*k) mod 64`): achieved minimum chord `0.511960` vs. fejes tóth upper bound `0.792979` (`θ = 0.815380 rad`) → **`64.56%` packing efficiency** on the identical shared master curve.
 - **impartial zero-crop test 1a (`crop_bits == 0`, `14` train → `8` blind held-out, `20` `NC1` random-stroke null alphabets):**
   - **full-22:** `HoloAbjad-22` chamfer error `= 0.000262` vs. `NC1` `0.144660 ± 0.004517` → **`+31.97σ`** (clears `≥ +24.0σ` gate!).
@@ -75,7 +75,7 @@ executed live through the compiled freestanding c11 binary `swarmchamber/hologly
 
 ### 4.2 apples-to-apples head-to-head vs. standard qr (`ISO/IEC 18004` at identical `512×512` print area)
 
-| payload | standard qr (`ISO/IEC 18004`, `cv2.QRCodeDetector`) | `HoloGlyph-64` `GRP1` (native c11 / `0`-import wasm) |
+| payload | standard qr (`ISO/IEC 18004`, `cv2.QRCodeDetector`) | `hologlyph-64` `GRP1` (native c11 / `0`-import wasm) |
 | :--- | :--- | :--- |
 | **`180 B`** | v14 ec-h (`81×81`, `6.32 px/mod`): blur **`2.0 px`**, tilt `±30°`, 25% occ `PASS`, **`24.67 ms`**, tamper **`0/128`** | `12 × 8×8` plates (`44 px/cell`, `384 B` rs): blur **`3.0 px`**, tilt **`±30°`**, 25% occ **`PASS`**, **`3.52 ms` native / `4.71 ms` wasm**, tamper **`128/128`** |
 | **`1,024 B`** | v31 ec-q (`149×149`, `3.44 px/mod`): blur **`0.5 px`**, tilt **`0°` (fail)**, 25% occ **`FAIL`**, `15.83 ms`, tamper **`0/128`** | `64 × 8×8` plates (`44 px/cell`, `2,048 B` rs): blur **`3.0 px` (`6×` higher)**, tilt **`±30°`**, 25% occ **`PASS`**, **`3.52 ms` / `4.71 ms`** per plate, tamper **`128/128`** |

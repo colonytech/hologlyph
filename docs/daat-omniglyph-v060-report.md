@@ -1,7 +1,7 @@
-# final da'at review board certification report — `hologlyph` v0.6.0 (wave d: `"OmniGlyph-ND"`)
+# final da'at review board certification report: `hologlyph` v0.6.0 (wave d: `"OmniGlyph-ND"`)
 
 - **verdict:** **`DAAT_CERTIFIED` (`7/7` clean-room gate checks + `32/32` cumulative lean 4.37.1 theorems)**
-- **review authority:** gemini 4 neon (high) — final da'at review board
+- **review authority:** gemini 4 neon (high): final da'at review board
 - **target:** `libdense/hologlyph` v0.6.0 (wave d: 6d / 8d octonion `Spin(8)` / 16d monochrome `Gr(4,16)` / 16d & 32d givens `SO(D)` chromatic rgb `Gr(6,D)` & single-plate `768 B` ultra-qr)
 - **hardware roofline:** local rtx 3070 (`sm_86`, 46 sms, 4 mib l2, `1,024,000 B` active tile `< 1.00 MiB`, `0 B` hot disk, `0 B` h2d, `0` fma, `0` `LDGSTS`) + 6-core avx2 cpu + freestanding `0`-import `wasm32-simd128`
 
@@ -25,9 +25,9 @@ all phase-0 controlled experiments ([`probe_nd_6d_8d_16d_32d.py`](../experiments
 
 ---
 
-## 2. bare-silicon rtx 3070 `sm_86` `10^144` `HyperFactored-IPR` swarmchamber receipt
+## 2. bare-silicon rtx 3070 `sm_86` `10^144` `hyperfactored-ipr` swarmchamber receipt
 
-source: [`omniglyph_nd_common.h`](../swarmchamber/omniglyph_nd_common.h), [`omniglyph_nd_cpu.c`](../swarmchamber/omniglyph_nd_cpu.c), [`omniglyph_nd_sm86.cu`](../swarmchamber/omniglyph_nd_sm86.cu) → [`omniglyph_nd_sm86.results.json`](../results/omniglyph_nd_sm86.results.json).
+- source: [`omniglyph_nd_common.h`](../swarmchamber/omniglyph_nd_common.h), [`omniglyph_nd_cpu.c`](../swarmchamber/omniglyph_nd_cpu.c), [`omniglyph_nd_sm86.cu`](../swarmchamber/omniglyph_nd_sm86.cu) → [`omniglyph_nd_sm86.results.json`](../results/omniglyph_nd_sm86.results.json).
 
 - **5/5 bit-exact parity (`GCC -O0 == GCC -O3 == Clang -O3 == ASan/UBSan == sm_86`):** **`0x2731eb029caa6f20`** (`0` cpu fma, `0` gpu fma, `0` `LDGSTS`, `0` c++ stl).
 - **virtual manifold vs. physical silicon conservation:**
@@ -42,7 +42,7 @@ source: [`omniglyph_nd_common.h`](../swarmchamber/omniglyph_nd_common.h), [`omni
 
 ## 3. freestanding c11 + `0`-import `wasm32-simd128` single-plate "ultra-qr" & iso qr head-to-head
 
-source: [`omniglyph_ultraqr_core.c`](../swarmchamber/omniglyph_ultraqr_core.c), [`omniglyph_ultraqr.wasm`](../wasm/omniglyph_ultraqr.wasm) (`192,551 B`, **`0` imports**), wired directly to `pulsar/src/highwayman_core.c` & `pulsar/src/pbit_core.c` (`237,600 B` `pbit` slab).
+- source: [`omniglyph_ultraqr_core.c`](../swarmchamber/omniglyph_ultraqr_core.c), [`omniglyph_ultraqr.wasm`](../wasm/omniglyph_ultraqr.wasm) (`192,551 B`, **`0` imports**), wired directly to `pulsar/src/highwayman_core.c` & `pulsar/src/pbit_core.c` (`237,600 B` `pbit` slab).
 
 - **5/5 bit-exact parity (`GCC -O0 == GCC -O3 == Clang -O3 == ASan/UBSan == 0-import wasm32-simd128`):** **`0xf921d1c7ce40cb25`** (`0` fma, `0` wasm imports, `0` ocp bank conflicts, `128/128` 1-bit tamper refusal).
 - **whole-plate adversarial breaker stress ([`omniglyph_v060_bench.results.json`](../results/omniglyph_v060_bench.results.json)):**
@@ -69,7 +69,7 @@ source: [`omniglyph_ultraqr_core.c`](../swarmchamber/omniglyph_ultraqr_core.c), 
 
 ## 4. formal proof spine & standalone visualizers
 
-- **lean 4.37.1 (`proofs/lean/OmniGlyphND.lean`):** `8/8` new theorems compiled cleanly under `-DwarningAsError=true` (`0 sorry`, `0 native_decide`, strictly standard axioms — `32/32` cumulative across `HoloGlyphCode.lean`, `HoloGlyphOptimality.lean`, `HyperGlyph4D.lean`, and `OmniGlyphND.lean`).
+- **lean 4.37.1 (`proofs/lean/OmniGlyphND.lean`):** `8/8` new theorems compiled cleanly under `-DwarningAsError=true` (`0 sorry`, `0 native_decide`, strictly standard axioms: `32/32` cumulative across `HoloGlyphCode.lean`, `HoloGlyphOptimality.lean`, `HyperGlyph4D.lean`, and `OmniGlyphND.lean`).
 - **offline visualizers (`0` external urls, `0` sync wasm):**
   - [`visualizer/omniglyph_nd_explorer.html`](../visualizer/omniglyph_nd_explorer.html) (`35.3 KB`)
   - [`visualizer/hologlyph_cartridge_studio.html`](../visualizer/hologlyph_cartridge_studio.html) (`271.8 KB`, inline `0`-import `wasm32-simd128` verified at `0xf921d1c7ce40cb25` across all 4 modes).

@@ -1,7 +1,7 @@
-# da'at promotion board certification report — `hologlyph` v0.5.0 (wave c)
+# da'at promotion board certification report: `hologlyph` v0.5.0 (wave c)
 
-**target:** `libdense/hologlyph` v0.5.0 — **wave c ("hyperglyph-256" & "hyperglyph-1024": true 6-plane `SO(4)` / oriented grassmannian $\widetilde{\mathrm{gr}}(2, 4) \cong s^2_+ \times s^2_-$, freestanding c11 / `0`-import `wasm32-simd128` single-plate super-qr with coons-patch curved-surface spline unwarping & lean 4.37.1 formal proof spine)**  
-**verdict:** **`DAAT_CERTIFIED` (gate 1 + gate 2 clean-room replay passed — 8/8 master verifier checks, 14/14 4d optimality gates, 9/9 adversarial breaker & qr head-to-head gates, 8/8 lean 4.37.1 theorems)**  
+**target:** `libdense/hologlyph` v0.5.0: **wave c ("hyperglyph-256" & "hyperglyph-1024": true 6-plane `SO(4)` / oriented grassmannian $\widetilde{\mathrm{gr}}(2, 4) \cong s^2_+ \times s^2_-$, freestanding c11 / `0`-import `wasm32-simd128` single-plate super-qr with coons-patch curved-surface spline unwarping & lean 4.37.1 formal proof spine)**  
+**verdict:** **`DAAT_CERTIFIED` (gate 1 + gate 2 clean-room replay passed: 8/8 master verifier checks, 14/14 4d optimality gates, 9/9 adversarial breaker & qr head-to-head gates, 8/8 lean 4.37.1 theorems)**  
 **final approving board:** gemini 4 neon (high)
 
 ---
@@ -18,14 +18,14 @@ $$\text{holoabjad-22} \subset \text{hologlyph-64} \subset \text{hyperglyph-256 (
 
 | scale | optimal 3d $s^2$ baseline | wave c 4d $\widetilde{\mathrm{gr}}(2,4)$ | 4d gain over 3d $s^2$ | `NC_FlatW_3D` ($w \equiv 0$) control | $\sigma = 2.5\text{ px}$ blur zncc acc |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **$m = 64$** (`HoloGlyph-64`) | `0.1410` | **`0.1911`** | **`+35.5%`** | `0.1123` (collapses) | **`100.0%`** (`64/64`) |
+| **$m = 64$** (`hologlyph-64`) | `0.1410` | **`0.1911`** | **`+35.5%`** | `0.1123` (collapses) | **`100.0%`** (`64/64`) |
 | **$m = 256$** (`HyperGlyph-256`, 1 b/glyph) | `0.0741` | **`0.1601`** | **`+116.1%`** (`2.16×`) | `0.1074` (collapses) | **`100.0%`** (`256/256`) |
 | **$m = 1,024$ half-bank** (`HyperGlyph-1024`) | `0.0489` | **`0.1411`** | **`+188.5%`** (`2.89×`) | `0.0601` (collapses) | **`100.0%`** (`1,024/1,024` vs. 3d `46.7%`) |
 | **nested `HoloAbjad-22` test 1a (`crop_bits = 0`)** | paleo `+0.05σ` / sq `+1.31σ` | **blind-8 `+19.18σ` / full-22 `+35.18σ`** | zero-crop certified | `30` `NC1` random-stroke nulls | exact `0.0` `N5` xor rewind error |
 
 ---
 
-## 2. bare-silicon rtx 3070 `sm_86` `HyperFactored-IPR` ($10^{72}$) receipt
+## 2. bare-silicon rtx 3070 `sm_86` `hyperfactored-ipr` ($10^{72}$) receipt
 
 - **executable:** `swarmchamber/hyperglyph_4d_sm86` (`results/hyperglyph_4d_sm86.results.json`)
 - **virtual scout manifold:** $m = 10^{72} = (10^{18})^4$ via 4-limb generalized feistel with zero-division barrett `mul_hi` modulo (`hyperfactored_inv_errors = 0`, `duplicate_count = 0`, `softwarp_heavy_tail_pct = 5.00%`).
@@ -78,5 +78,5 @@ compiled cleanly under `LEAN_PATH=../pulsar/proofs/lean:. lean -R . -DwarningAsE
 
 ## 5. standalone offline visualizers
 
-- `visualizer/hyperglyph_4d_grassmannian_atlas.html` — 100% standalone offline dual-sphere $s^2_+ \times s^2_-$ grassmannian browser + complete `HyperGlyph-256` 256-symbol visual collection + 3d vs. 4d comparator.
-- `visualizer/hologlyph_cartridge_studio.html` — 100% standalone offline inline `0`-import `wasm32-simd128` super-qr cartridge studio (async `WebAssembly.compile`, `8×8` / `16×16` / `20×20` modes + live curved-surface coons-spline bend slider).
+- `visualizer/hyperglyph_4d_grassmannian_atlas.html`: 100% standalone offline dual-sphere $s^2_+ \times s^2_-$ grassmannian browser + complete `HyperGlyph-256` 256-symbol visual collection + 3d vs. 4d comparator.
+- `visualizer/hologlyph_cartridge_studio.html`: 100% standalone offline inline `0`-import `wasm32-simd128` super-qr cartridge studio (async `WebAssembly.compile`, `8×8` / `16×16` / `20×20` modes + live curved-surface coons-spline bend slider).

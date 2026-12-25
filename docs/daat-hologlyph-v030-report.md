@@ -1,14 +1,14 @@
-# da'at campaign receipt: `abjad-geometry` v0.3.0 (`HoloGlyph-64` & `HoloAbjad-22`)
+# da'at campaign receipt: `abjad-geometry` v0.3.0 (`hologlyph-64` & `HoloAbjad-22`)
 
 **date:** 2026-12-22  
 **status:** **`DAAT_CERTIFIED` (`23/23` gate 1 `L0..L3` + gate 2 clean-room verifier pass under `python3 -B -O`)**  
-**objective:** flip douglas vogt's falsified ancient-script premise around by forward-engineering a **provably optimal, lean 4.37.1 verified, camera-readable zero-crop 3d/4d holographic visual alphabet** (`HoloAbjad-22` nested inside `HoloGlyph-64` on one `64 B` chiral master curve) integrated with `Highwayman` `GRP1` (`3` finders, `RS [16,12,5]`, `Da'at-20`) and ocp disjoint-`pbit`-bank sequence coding.
+**objective:** flip douglas vogt's falsified ancient-script premise around by forward-engineering a **provably optimal, lean 4.37.1 verified, camera-readable zero-crop 3d/4d holographic visual alphabet** (`HoloAbjad-22` nested inside `hologlyph-64` on one `64 B` chiral master curve) integrated with `highwayman` `GRP1` (`3` finders, `RS [16,12,5]`, `Da'at-20`) and ocp disjoint-`pbit`-bank sequence coding.
 
 ---
 
 ## 1. bare-silicon rtx 3070 (`sm_86`) `100M`-agent swarmchamber receipt
 
-source receipt: [`results/hologlyph_sm86.results.json`](../results/hologlyph_sm86.results.json)
+- source receipt: [`results/hologlyph_sm86.results.json`](../results/hologlyph_sm86.results.json)
 
 | metric | verified bare-silicon value | contract threshold |
 | :--- | :--- | :--- |
@@ -32,8 +32,8 @@ source receipt: [`results/hologlyph_sm86.results.json`](../results/hologlyph_sm8
 
 ## 2. wave 2 crystallization, optical stress & zero-crop test 1a certification
 
-source receipt: [`results/hologlyph_v030_crystallize.results.json`](../results/hologlyph_v030_crystallize.results.json)  
-printable artifacts: [`results/holoabjad_22_specimen.svg`](../results/holoabjad_22_specimen.svg) · [`results/hologlyph_64_cartridge.png`](../results/hologlyph_64_cartridge.png)
+- source receipt: [`results/hologlyph_v030_crystallize.results.json`](../results/hologlyph_v030_crystallize.results.json)  
+- printable artifacts: [`results/holoabjad_22_specimen.svg`](../results/holoabjad_22_specimen.svg) · [`results/hologlyph_64_cartridge.png`](../results/hologlyph_64_cartridge.png)
 
 | gate | measured result | status |
 | :--- | :--- | :---: |
