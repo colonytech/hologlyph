@@ -32,7 +32,7 @@ derive a deterministic, publicly auditable **16-byte (`128-bit`) cryptographic c
   "project": "HyperFactored-IPR",
   "version": "1.0.0",
   "license": "Apache-2.0",
-  "org": "Aquarius Lab",
+  "org": "aquarius lab",
   "author": "Merlin Numa",
   "repo": "https://git.colony.technology/hyperfactored-ipr",
   "parity_digests": {

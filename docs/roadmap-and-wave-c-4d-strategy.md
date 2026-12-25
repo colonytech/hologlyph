@@ -33,7 +33,7 @@ this living architecture note captures the strategic research roadmap, demonstra
 
 ---
 
-## 4. ipr & nested `Softerspace` (`N2..N6`, zero `N1`) synergy
+## 4. ipr & nested `softerspace` (`N2..N6`, zero `N1`) synergy
 - **ipr (iterative prehistory repositioning):** instead of bolting heuristics onto decoders when `Breaker` finds an optical cliff, rewind via `N5` involutory xor wal and reposition the `64 B` master curve & pose lattice in prehistory so the failure mode vanishes across all symbols simultaneously.
 - **`N2`:** `16-bit` sparse xor patches specializing one immutable `N4` master curve per medium (paper, laser metal, oled) with `0 B` geometry duplication.
 - **`N3a`:** vacuum-skipping (`0` flops) on quiet/occluded/already-verified plate regions.

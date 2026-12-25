@@ -29,7 +29,7 @@ flowchart LR
         NF["Continuous D < 0\n(Mandelbrot Rare-Tail Exponent)"]
     end
 
-    subgraph SS["Pure-Softerspace Cavity Bridge (N2..N6)"]
+    subgraph SS["pure-softerspace Cavity Bridge (N2..N6)"]
         C1["N3a Vacuum Skip (0 FLOPs)\n+D and -D Cancel to Zero Syndrome"]
         C2["N3b / N5 Reversible Clocks\nExact O(1) +/-t Jump & 0 B History"]
         C3["N6 Symmetry Quotienting\nSubtracts Redundant Ambient Dims"]
