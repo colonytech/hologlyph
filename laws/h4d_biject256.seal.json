@@ -1,0 +1,6 @@
+{"glean": "0.8.0", "world": "h4d_feistel", "closed": true, "bytes": "sizeof(int64_t) * (1) + sizeof(int64_t) * (1) + sizeof(int64_t) * (1) + sizeof(int64_t) * (1)",
+ "registers": [{"name": "l0", "type": "int64_t", "from": -9223372036854775808, "numbers": 18446744073709551616, "laid": ["1"]}, {"name": "l1", "type": "int64_t", "from": -9223372036854775808, "numbers": 18446744073709551616, "laid": ["1"]}, {"name": "l2", "type": "int64_t", "from": -9223372036854775808, "numbers": 18446744073709551616, "laid": ["1"]}, {"name": "l3", "type": "int64_t", "from": -9223372036854775808, "numbers": 18446744073709551616, "laid": ["1"]}, {"name": "c", "type": "uint64_t", "from": 0, "numbers": 18446744073709551616, "laid": []}],
+ "lent": ["c"],
+ "fns": ["sm1", "sm2", "sm3", "mix64", "umod1e18", "r0_delta", "r1_delta", "r2_delta", "r3_delta"],
+ "laws": [{"name": "biject256", "given": "h4d_feistel *w", "rungs": 0, "borrows": 4, "strung": 0, "asks": []}],
+ "foreign": []}

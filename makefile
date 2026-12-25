@@ -76,3 +76,14 @@ clean:
 	rm -f proofs/lean/*.olean
 	rm -f swarmchamber/hologlyph_cpu_* swarmchamber/hologlyph_sm86 swarmchamber/hologlyph_opt_cpu_* swarmchamber/hologlyph_opt_sm86 swarmchamber/hologlyph_grp1_gcc_* swarmchamber/hologlyph_grp1_clang_* swarmchamber/hologlyph_grp1_asan swarmchamber/hyperglyph_4d_cpu_* swarmchamber/hyperglyph_4d_sm86 swarmchamber/hyperglyph_superqr_gcc_* swarmchamber/hyperglyph_superqr_clang_* swarmchamber/hyperglyph_superqr_asan swarmchamber/omniglyph_nd_cpu_* swarmchamber/omniglyph_nd_sm86 swarmchamber/omniglyph_ultraqr_gcc_* swarmchamber/omniglyph_ultraqr_clang_* swarmchamber/omniglyph_ultraqr_asan swarmchamber/*.bin
 	rm -rf experiments/__pycache__
+
+.PHONY: laws
+laws: laws/h4d_biject256.c laws/h4d_biject256.inc
+	@set -eu; d=$$(mktemp -d); trap 'rm -rf "$$d"' EXIT; \
+	 cc -std=c11 -Wall -Wextra -Werror -ffp-contract=off -O3 -Ilaws laws/h4d_biject256.c -o "$$d/o3" -lm; \
+	 cc -std=c11 -Wall -Wextra -Werror -ffp-contract=off -O0 -Ilaws laws/h4d_biject256.c -o "$$d/o0" -lm; \
+	 cc -std=c11 -Wall -Wextra -Werror -ffp-contract=off -O2 -DGLEAN_TRUE -Ilaws laws/h4d_biject256.c -o "$$d/true" -lm; \
+	 O3=$$("$$d/o3"); O0=$$("$$d/o0"); TR=$$("$$d/true" 2>"$$d/w.txt"); \
+	 test "$$O3" = "$$O0" && test "$$O3" = "$$TR"; \
+	 grep -Eq '^[0-9]+ numbers were asked for and 0 of them were wrong$$' "$$d/w.txt"; \
+	 echo "$$O3"
